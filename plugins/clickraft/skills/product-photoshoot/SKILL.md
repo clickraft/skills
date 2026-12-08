@@ -146,7 +146,8 @@ materials, prices, brand colors, label copy or features.
 ## Model selection
 
 Locked: **`nano-banana-pro` at `--resolution 2K`**, one image per call. Do not substitute
-another model and do not drop the product reference to make a call fit.
+another model and do not drop the product reference to make a call fit. The only other
+models are the finishing steps the user asks for by name (below).
 
 Before the first submission of a session, verify the constraints once:
 `clickraft models list --json` → the `nano-banana-pro` entry in `data.models[]`, check
@@ -157,6 +158,27 @@ includes the ratio you need, and `constraints.io.inputs.references` accepts imag
 Supported ratios: `1:1 2:3 3:2 3:4 4:3 4:5 5:4 9:16 16:9 21:9`. A mode table that asks for
 something else (3:1, 2:1, 4:1, long pin) maps to the nearest supported ratio as the mode
 file says, and you tell the user in the delivery line.
+
+### Finishing on request: transparent cutouts and 8K
+
+Two steps leave the locked model, and only when the user asks for them. Run them on the
+final, checked image of an index, after the set is done:
+
+- **Transparent cutout** ("transparent background", "PNG with no background", "cutout
+  for my store"): `nano-banana-3` with `--background transparent`, the index's final
+  result as the only reference, the same ratio, `--resolution 2K` (or `4K`; transparent stops
+  at 4K). Prompt: `The exact product from the reference image, unchanged in shape,
+  color, logo and label text, isolated on a fully transparent background. No backdrop, no
+  floor, no props, no cast shadow, clean edges.` A packshot whose scene is the point
+  (lifestyle, on-model) is not cut out; say so.
+- **8K** ("8K", "print", "billboard", "highest resolution"): `nano-banana-3-upscale` with
+  the index's final result as the only reference and `--resolution 8K` (or `4K`), no
+  prompt, no ratio. It keeps the image as it is. Never upscale a transparent cutout.
+
+Both count as an extra submission on that index but not toward its refinement budget.
+They cost more than a 2K image: estimate and state the cost first. Deliver the finished
+version in place of the 2K one. If either model is not found, say so and deliver the 2K
+image.
 
 ## Prompt contract
 
@@ -264,7 +286,8 @@ defect through a refinement on that index.
 `nano-banana-pro` at 2K is about 400 credits per image; refinements cost the same.
 
 - Up to 3 images: submit without estimating.
-- More than 3 images (carousels, ad packs, larger sets) or any 4K request: run
+- More than 3 images (carousels, ad packs, larger sets), any 4K request, or a finishing
+  step (transparent cutout, 8K upscale): run
   `clickraft generate estimate --json` with the same flags as one request, multiply by
   the number of images, and state the total before submitting ("This set of 6 will use
   about 2,400 credits."). Inform, don't ask. Read `data.creditCost`; if
@@ -288,3 +311,5 @@ A technical failure on one index counts toward that index's three attempts.
 
 Requires `@clickraft/cli` `>= 0.21.0` (`--no-wait`, `generate wait --output`,
 `generate estimate`, `--product`, `--resolution`). Check with `clickraft --version`.
+The finishing steps (`--background transparent`, `--resolution 8K`) need `>= 0.28.0`; an
+older CLI rejects them as unknown flags, so ask the user to update it.

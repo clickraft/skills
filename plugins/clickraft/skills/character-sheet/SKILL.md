@@ -151,6 +151,15 @@ Check the live catalog when a choice depends on constraints:
 - **`nano-banana-pro`** — escalation: the user asks for best/highest quality, wants 4K,
   or a `nano-banana-2` sheet drifted (faces differ between panels). `--resolution 2K` or
   `4K`.
+- **`nano-banana-3`** — for a sheet with many references or panels: up to 4 character
+  references (photos of the one character from several angles) plus up to 10 object
+  references (outfit pieces, props, a style frame).
+  Name in the prompt what each image is ("image 1 and 2: the character's face; image 3:
+  the jacket"). Add `--thinking-level high` when the layout is dense (wardrobe, triple, a
+  turnaround with expressions) and panels drift. `--resolution 2K`, `4K` or, on request, `8K`.
+  A single cutout of the character for a game or a website: `--background transparent`
+  (up to 4K). To enlarge a finished sheet without re-rendering it, use
+  `nano-banana-3-upscale` (one image, 2K/4K/8K, no prompt).
 - **`gpt-image-2.5-sunburst`** — alternative when a supplied photo must be followed very
   closely (strong subject preservation, up to 8 refs). `--quality high`; no
   `--resolution` (size follows the ratio).
@@ -163,7 +172,7 @@ separate negative-prompt field, so the exclusion tail stays inline in the prompt
 | Source | Flag | Notes |
 |---|---|---|
 | Trained brand model | `--brand-model <uuid>` (default) or `<uuid>:<pose>` | Pose names: `front`, `3/4-right`, `right`, `left`, `3/4-left`, `back`, `face-closeup`, `hands`, `approved`. One flag per identity; up to 3 **different** brand models per call. |
-| A photo | `--reference-image <url\|path>` | Repeatable, up to 8. Local paths auto-upload. |
+| A photo | `--reference-image <url\|path>` | Repeatable, up to 14; the model's cap applies (`nano-banana-2` and `nano-banana-3`: 4 character + 10 object references; `gpt-image-2.5-sunburst`: 8). Local paths auto-upload. |
 | A previous sheet | `--reference-image <resultUrl>` | For revisions: keeps the character, change one thing. |
 | Text only | none | Original character built entirely from the slots. |
 
@@ -244,7 +253,7 @@ Tell the user they can keep the sheet link to reuse the character later.
 ## Cost handling
 
 - One 2K sheet: submit without estimating.
-- **4K, or more than 3 sheets in one go:** run `clickraft generate estimate --json` with
+- **4K or 8K, `nano-banana-3` with `--thinking-level high`, an upscale, or more than 3 sheets in one go:** run `clickraft generate estimate --json` with
   the same flags first and say "this will use N credits" (`data.creditCost`) — inform,
   don't ask.
 - User asks about cost: same estimate, quote `data.creditCost`; `data.affordable` /
@@ -270,7 +279,8 @@ constraints and adjust.
 ## Compatibility
 
 Requires `@clickraft/cli` `>= 0.21.0` (`--output`, `generate estimate`, brand-model
-pose suffixes).
+pose suffixes). The `nano-banana-3` options (`--thinking-level`, `--background`,
+`--resolution 8K`, more than 8 `--reference-image`s) need `>= 0.28.0`.
 
 Shell note: when you do pass a pose in zsh, write `"${UUID}:front"`, not `$UUID:front` — zsh reads `:f…` after a
 bare variable as a modifier and mangles the uuid.

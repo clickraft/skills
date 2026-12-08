@@ -61,8 +61,13 @@ From live `nodes describe` (handle ids are the values you put in an edge's
 
 ### `imageGeneration` — generation (text/image in → image out)
 - Ports: `prompt-input` (input, `text`), `reference-images` (input, `image`),
-  `image-output` (output, `image`).
+  `image-output` (output, `image`), and `mask-image` (input, `image`) only when `model`
+  accepts a mask (`nano-banana-3`): a PNG whose white pixels mark the area to change in
+  reference image #1, the same size as that image. Set `model` before wiring a mask, and
+  confirm the port with `nodes describe imageGeneration` if the server is older.
 - `agentWritableFields`: `prompt`, `model`, `aspectRatio`, `resolution`, `batchCount`.
+  Model options such as `nano-banana-3`'s background, thinking level and web search are
+  not agent-writable; the user sets them in the canvas.
 - `batchCount` controls how many images one node produces (e.g. `5` for five ads).
 - `model` takes a model slug — discover slugs with `clickraft models list --json`.
 

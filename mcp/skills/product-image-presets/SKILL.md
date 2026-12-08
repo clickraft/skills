@@ -10,7 +10,7 @@ description: |
   Use when: "/hero-shot", "/flatlay", any "/<preset>" from the catalog, "make a hero
   shot of my bottle", "white store photo", "show it from several angles", "put my
   product in ice", "a benefits card for this", "myth vs fact", "a reel cover for my
-  product", "carousel opener", "unboxing shot".
+  product", "carousel opener", "unboxing shot", "transparent cutout", "in 8K".
 
   NOT for: custom product shoots from a written brief (use `product-photoshoot`), a
   catalog Recipe (use the recipe_* tools), an image with no product photo (use
@@ -59,7 +59,8 @@ widget; do not paste its URL. Reply with one line describing what the image show
 | Size | none | the model sizes from the ratio (3:4 renders 1152x1536); there is no `resolution` for this model |
 
 Do not change model or quality to make a request cheaper or faster. The only permitted
-swap is the error fallback in "Error handling".
+swaps are the error fallback in "Error handling" and the two finishing steps the user
+asks for by name (transparent cutout, 8K), in "Finishing steps".
 
 ## UX rules
 
@@ -199,6 +200,47 @@ batch; more than 8 means several batches). They share one widget. Then
 running when a wait returns is not failed: wait on the same jobId again, never resubmit. A
 batch item with `jobId: null` failed to submit; report it in one line.
 
+## Finishing steps
+
+Two extras run on `nano-banana-3`, only when the user asks for them. They are not
+presets and they never replace one: a preset still renders on its locked settings.
+
+**Transparent cutout** ("transparent background", "PNG cutout", "no background", "for my
+website / Amazon / a sticker"): the product alone with an alpha channel. Use the
+product photo (or a finished preset result, when the user wants that look cut out) as
+the only reference:
+
+```text
+generate_create({
+  modelSlug: "nano-banana-3", background: "transparent", resolution: "2K",
+  aspectRatio: "3:4", referenceImages: ["<product photo or preset resultUrl>"],
+  prompt: "The exact product from the reference image, unchanged in shape, color, logo and label text, isolated on a fully transparent background. No backdrop, no floor, no props, no cast shadow, clean edges.",
+  requestId: "<new id>", timeoutSeconds: 60
+})
+```
+
+A catalog product goes in as `products` instead of the reference. Use `4K` when the user wants
+a larger cutout; transparent stops at 4K. Transparent areas may look black or checkered
+in a preview: that is the alpha channel. Check the edges and the label as usual.
+
+**8K hero** ("8K", "print", "billboard", "bigger file"): first render the preset as
+usual, check it, then upscale the kept image once with `nano-banana-3-upscale`:
+
+```text
+generate_create({ modelSlug: "nano-banana-3-upscale",
+  referenceImages: ["<kept preset resultUrl>"], resolution: "8K",
+  requestId: "<new id>", timeoutSeconds: 60 })
+```
+
+No prompt and no aspect ratio: the upscale keeps the image's content and ratio. Use `4K`
+if the user asks for 4K. Don't upscale a transparent cutout. 8K jobs can take several
+minutes; keep waiting on the same job. Deliver the upscaled image in place of the
+original.
+
+Both steps cost more than a preset: estimate first (see "Cost handling"). If
+`nano-banana-3` or its upscale is not found, say the step is not available yet and
+deliver the preset image as it is.
+
 ## Facts for on-image text (info and social presets)
 
 Presets in the info and social groups put words on the image. Every word must trace to one
@@ -277,7 +319,9 @@ Never ask about format, quality, style, props or wording.
 ## Cost handling
 
 One image at 3:4 high quality costs about 98 credits; square about 106, 16:9 or 9:16
-about 85. Do not pre-estimate a single image. For more than 3 images in one request, run
+about 85. Do not pre-estimate a single preset image. Always estimate a finishing step
+(transparent cutout, 8K upscale) before submitting it and say the cost, since it runs on
+another model with its own price. For more than 3 images in one request, run
 `generate_estimate` with the same fields once, multiply by the count, and
 state the total before submitting. Do not ask, inform. If the user asks the price, run
 the estimate and quote `creditCost`. Prices can change; the estimate is the truth.
