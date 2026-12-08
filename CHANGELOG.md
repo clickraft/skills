@@ -2,6 +2,36 @@
 
 All notable changes to Clickraft Skills are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] — Unreleased
+
+Ships after the server release that adds the two models and the CLI/MCP release that adds
+their options.
+
+### Added
+- **Nano Banana 3** (`nano-banana-3`, `nano-banana-3-upscale`) in the CLI and MCP flavours.
+  - `generate-image`: when to pick it (transparent background up to 4K, 8K, a hard-mask
+    edit, web search grounding, a thinking level), its options
+    (`--thinking-level` / `thinkingLevel`, `--web-search` / `webSearch`,
+    `--background` / `background`, `--mask-image` / `maskImage`), and recipes for
+    transparent assets, mask edits of the first reference image and 2K/4K/8K upscales.
+  - `product-image-presets` and `product-photoshoot`: a transparent cutout and an 8K
+    upscale as finishing steps the user asks for by name. The locked models are
+    unchanged.
+  - `thumbnail-generation`: a main render on `nano-banana-3` with web search for a
+    real-world subject that has no photo, and an 8K upscale of the picked image.
+  - `character-sheet`: `nano-banana-3` for dense sheets, with 4 character and 10 object
+    references, a thinking level, a transparent cutout and the upscale.
+  - `clickraft-workflow-authoring`: the `imageGeneration` node's `mask-image` port.
+- No credit prices for the new models: the skills send agents to `generate estimate` /
+  `generate_estimate`, and 8K, a high thinking level, web search and upscales are
+  estimated before submitting.
+
+### Changed
+- Up to 14 reference images per call (was 8); each model's own cap still applies.
+- `compatibility.json`: `min_cli_version` is now `0.28.0`, the CLI release that adds
+  the Nano Banana 3 flags and the `--model` alias.
+- All manifests and VERSION bumped to `0.9.0`.
+
 ## [0.8.1] — 2026-10-07
 
 ### Fixed

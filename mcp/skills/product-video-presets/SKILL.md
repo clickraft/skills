@@ -1,5 +1,5 @@
 ---
-version: 0.8.1
+version: 0.9.0
 name: product-video-presets
 description: |
   One-shot product videos from a single product photo with Clickraft. 18 named

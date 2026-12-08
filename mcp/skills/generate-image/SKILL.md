@@ -1,5 +1,5 @@
 ---
-version: 0.8.1
+version: 0.9.0
 name: generate-image
 description: |
   Generate a single image with Clickraft. Calls `generate_create` with an
