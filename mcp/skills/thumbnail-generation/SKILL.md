@@ -26,6 +26,8 @@ argument-hint: "[video topic or scene] [headline text] [aspect ratio 16:9|9:16|4
 The pipeline runs in a fixed order: **concept framework, casting, scene, 4K render,
 surgical tweaks, text**. Every main render is one `nano-banana-pro` image at 4K, built
 from the 11 prompt blocks in [references/prompt-blocks.md](references/prompt-blocks.md).
+A real-world subject with no photo renders on `nano-banana-3` with web search instead,
+and an 8K master is an upscale on request (see "Model selection").
 
 ## Quick start
 
@@ -125,8 +127,9 @@ for base64. The example thumbnail is the exception: it is never uploaded (pipeli
 
 Before every `generate_create` or `generate_batch`, confirm:
 
-- [ ] Main render: `nano-banana-pro`, `resolution: "4K"`. Tweak: `gpt-image-2.5-sunburst`.
-      3D logo: `gpt-image-2.5-sunburst`.
+- [ ] Main render: `nano-banana-pro`, `resolution: "4K"` (a real-world subject with no
+      photo: `nano-banana-3`, `resolution: "4K"`, `webSearch: true`). Tweak:
+      `gpt-image-2.5-sunburst`. 3D logo: `gpt-image-2.5-sunburst`.
 - [ ] Block 1 (or its split or graphic replacement) opens the prompt; block 11 closes it.
 - [ ] A person in frame has the lighting block and, with a face photo or trained identity,
       an identity lock.
@@ -143,6 +146,8 @@ Before every `generate_create` or `generate_batch`, confirm:
 | Surgical tweak | `gpt-image-2.5-sunburst` | `quality: "high"`, `aspectRatio` same as the source, source `resultUrl` as the only `referenceImages` entry |
 | Tweak fallback | `flux-kontext-pro` | one reference only; no 4:5 or 5:4 |
 | 3D logo | `gpt-image-2.5-sunburst` | `quality: "high"`, `aspectRatio: "1:1"`, flat logo URL as the only `referenceImages` entry |
+| Main render, real-world subject | `nano-banana-3` | `resolution: "4K"`, `webSearch: true`, `aspectRatio`; only as in "Real-world subjects" |
+| 8K master (on request) | `nano-banana-3-upscale` | picked `resultUrl` as the only `referenceImages` entry, `resolution: "8K"`, no prompt |
 
 Do not use `nano-banana-2` for the main render; this skill always uses the top tier. Do
 not use `gpt-image-2` for the 3D logo or tweaks here: they need an input image, so use
@@ -152,6 +157,40 @@ for one model's full constraints.
 
 Aspect ratios: 16:9 for YouTube (default), 9:16 for Shorts and Reels covers, 4:5 for
 Instagram feed. `nano-banana-pro` also accepts 1:1, 2:3, 3:2, 3:4, 4:3, 5:4 and 21:9.
+
+### Real-world subjects (web search)
+
+When the hero element is a specific real thing the model may not draw accurately, such
+as a product that just launched, a named building or place, or the scene of a current
+event, and the user has no photo of it, render the main image on `nano-banana-3` with web
+search on: it looks the subject up on Google web and image search before drawing. Same
+11 blocks, same 4K, same post-render check; name the real thing plainly in block 3.
+Everything else stays on `nano-banana-pro`:
+
+- The user has a photo of the thing: pass it as a reference on `nano-banana-pro`; no web
+  search.
+- An invented or generic subject: no web search.
+- A real person's face: never. Web search does not lift the likeness rule; only the
+  user's own face, from their photo or trained identity, goes in.
+- On-image elements stay brand-neutral as block 3 says, even when the hero is a real
+  product.
+
+Web search costs extra credits per image; it is in the estimate.
+
+### 8K master
+
+The delivered thumbnails are 4K, which is more than any platform needs. Only when the
+user asks for 8K (a print, a poster, "the biggest file"), upscale the picked image once
+with `nano-banana-3-upscale`; it keeps the image and its ratio as they are:
+
+```
+generate_create({ modelSlug: "nano-banana-3-upscale",
+  referenceImages: ["<picked resultUrl>"], resolution: "8K",
+  requestId: "<new unique id>" })
+```
+
+Upscale the final picked image only (after any tweaks and baked text), and estimate it
+first. 8K takes several minutes; keep waiting on the same job.
 
 ## Invocation
 
@@ -261,7 +300,9 @@ ask, inform. Call `generate_estimate` with the same fields as one variant, read
 "4 thumbnails, about 1,920 credits". Also give the worst case with the up to 2 re-renders
 per variant the post-render check allows: one 4K variant can reach 3 x 480 = 1,440
 credits, so 4 variants up to 5,760. At the time of writing a 4K `nano-banana-pro` image is
-480 credits and a `gpt-image-2.5-sunburst` tweak at high quality is under 110. If
+480 credits and a `gpt-image-2.5-sunburst` tweak at high quality is under 110. A
+`nano-banana-3` render with web search and an 8K upscale have prices of their own: take
+them from the estimate, never from these numbers. If
 `affordable` is false, report `blockedReason` and stop. Never drop to 2K or a
 cheaper model to save credits without the user's say.
 
@@ -274,5 +315,5 @@ A failed call names its code in the error text as `Error [CODE] (HTTP n)`.
 | `AUTH_TOKEN_MISSING` / `AUTH_TOKEN_EXPIRED` | Tell the user to reconnect the Clickraft connector. Do not retry. |
 | `INSUFFICIENT_CREDITS` | Say how many credits the set needs and that the account is short; give the pricing link from the error. Do not retry. Already-submitted variants keep running; wait for them. |
 | `RATE_LIMITED` | Wait a few seconds and retry that one submit once, with the same `requestId`. |
-| `MODEL_NOT_FOUND` | Main render: list models and report; do not switch tiers silently. Tweak: use the `flux-kontext-pro` fallback. |
+| `MODEL_NOT_FOUND` | Main render: list models and report; do not switch tiers silently. Tweak: use the `flux-kontext-pro` fallback. `nano-banana-3` (web search) not found: tell the user and offer the `nano-banana-pro` render without web search, or a photo of the subject. Upscale not found: deliver the 4K image and say 8K is not available yet. |
 | `GEN_CONTENT_REFUSAL` | Usually a real person's likeness, violence or a brand. Soften that element and ask before resubmitting. |

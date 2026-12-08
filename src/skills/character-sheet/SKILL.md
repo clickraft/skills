@@ -175,6 +175,15 @@ resolutions).
 - **`nano-banana-pro`** — escalation: the user asks for best/highest quality, wants 4K,
   or a `nano-banana-2` sheet drifted (faces differ between panels). <cli>`--resolution 2K`</cli><mcp>`resolution` `2K`</mcp> or
   `4K`.
+- **`nano-banana-3`** — for a sheet with many references or panels: up to 4 character
+  references (photos of the one character from several angles) plus up to 10 object
+  references (outfit pieces, props, a style frame).
+  Name in the prompt what each image is ("image 1 and 2: the character's face; image 3:
+  the jacket"). Add <cli>`--thinking-level high`</cli><mcp>`thinkingLevel: "high"`</mcp> when the layout is dense (wardrobe, triple, a
+  turnaround with expressions) and panels drift. <cli>`--resolution 2K`</cli><mcp>`resolution: "2K"`</mcp>, `4K` or, on request, `8K`.
+  A single cutout of the character for a game or a website: <cli>`--background transparent`</cli><mcp>`background: "transparent"`</mcp>
+  (up to 4K). To enlarge a finished sheet without re-rendering it, use
+  `nano-banana-3-upscale` (one image, 2K/4K/8K, no prompt).
 - **`gpt-image-2.5-sunburst`** — alternative when a supplied photo must be followed very
   closely (strong subject preservation, up to 8 refs). <cli>`--quality high`</cli><mcp>`quality: "high"`</mcp>; no
   <cli>`--resolution`</cli><mcp>`resolution`</mcp> (size follows the ratio).
@@ -187,7 +196,7 @@ separate negative-prompt field, so the exclusion tail stays inline in the prompt
 | Source | <cli>Flag</cli><mcp>Field</mcp> | Notes |
 |---|---|---|
 | Trained brand model | <cli>`--brand-model <uuid>` (default) or `<uuid>:<pose>`</cli><mcp>`brandModels: [{ id }]` (default) or `[{ id, imageType: "<pose>" }]`</mcp> | Pose names: `front`, `3/4-right`, `right`, `left`, `3/4-left`, `back`, `face-closeup`, `hands`, `approved`. One <cli>flag</cli><mcp>entry</mcp> per identity; up to 3 **different** brand models per call. |
-| A photo | <cli>`--reference-image <url\|path>`</cli><mcp>`referenceImages: [url]`</mcp> | <cli>Repeatable, up</cli><mcp>Up</mcp> to 8. <cli>Local paths auto-upload.</cli><mcp>URLs only: the user's own files go through `upload_widget` first (see below).</mcp> |
+| A photo | <cli>`--reference-image <url\|path>`</cli><mcp>`referenceImages: [url]`</mcp> | <cli>Repeatable, up</cli><mcp>Up</mcp> to 14; the model's cap applies (`nano-banana-2` and `nano-banana-3`: 4 character + 10 object references; `gpt-image-2.5-sunburst`: 8). <cli>Local paths auto-upload.</cli><mcp>URLs only: the user's own files go through `upload_widget` first (see below).</mcp> |
 | A previous sheet | <cli>`--reference-image <resultUrl>`</cli><mcp>`referenceImages: [<resultUrl>]`</mcp> | For revisions: keeps the character, change one thing. |
 | Text only | none | Original character built entirely from the slots. |
 
@@ -313,7 +322,7 @@ Tell the user they can keep the sheet link to reuse the character later.
 ## Cost handling
 
 - One 2K sheet: submit without estimating.
-- **4K, or more than 3 sheets in one go:** <cli>run `clickraft generate estimate --json` with</cli><mcp>call `generate_estimate` (once per sheet) with</mcp>
+- **4K or 8K, `nano-banana-3` with <cli>`--thinking-level high`</cli><mcp>`thinkingLevel: "high"`</mcp>, an upscale, or more than 3 sheets in one go:** <cli>run `clickraft generate estimate --json` with</cli><mcp>call `generate_estimate` (once per sheet) with</mcp>
   the same <cli>flags</cli><mcp>fields</mcp> first and say "this will use N credits" (<cli>`data.creditCost`</cli><mcp>`creditCost`</mcp>) — inform,
   don't ask.
 - User asks about cost: same estimate, quote <cli>`data.creditCost`; `data.affordable` /</cli><mcp>`creditCost`; `affordable` /</mcp>
@@ -340,7 +349,8 @@ constraints and adjust.
 ## Compatibility
 
 Requires `@clickraft/cli` `>= 0.21.0` (`--output`, `generate estimate`, brand-model
-pose suffixes).
+pose suffixes). The `nano-banana-3` options (`--thinking-level`, `--background`,
+`--resolution 8K`, more than 8 `--reference-image`s) need `>= 0.28.0`.
 
 Shell note: when you do pass a pose in zsh, write `"${UUID}:front"`, not `$UUID:front` — zsh reads `:f…` after a
 bare variable as a modifier and mangles the uuid.

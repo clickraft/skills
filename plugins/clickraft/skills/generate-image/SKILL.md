@@ -8,7 +8,8 @@ description: |
 
   Use when: "generate an image", "create an image", "render an image", "make an
   image", "make a picture", "produce a hero image", "generate a product photo",
-  "render with my brand model", "image from this prompt", "make me a graphic".
+  "render with my brand model", "image from this prompt", "make me a graphic",
+  "transparent PNG", "upscale this to 8K", "edit only this area" (mask).
 
   NOT for: a finished product photoshoot or set (use `product-photoshoot`), a named
   product look like "hero shot" or "flatlay" (use `product-image-presets`), video
@@ -17,7 +18,7 @@ description: |
 
   Chain with: any skill above. A finished `data.resultUrl` is a valid
   `--reference-image` or `--start-frame` for the next call.
-argument-hint: "[prompt] [--model-slug <slug>] [--aspect-ratio <W:H>] [--brand-model <uuid>] [--product <uuid>:<imageId>] [--reference-image <url|path>]"
+argument-hint: "[prompt] [--model-slug <slug>] [--aspect-ratio <W:H>] [--resolution <1K|2K|4K|8K>] [--brand-model <uuid>] [--product <uuid>:<imageId>] [--reference-image <url|path>] [--mask-image <png>] [--background transparent]"
 allowed-tools: Bash(clickraft:*), Read
 ---
 
@@ -73,8 +74,21 @@ Static catalog. Pick by intent. Pass the chosen slug as `--model-slug` to
 - **`nano-banana-2`**: the default (`isDefault` in `models list`). Use it for ordinary
   generation, photoreal scenes, a trained identity (`--brand-model`) and characters kept
   consistent across images. It takes up to 10 asset and 4 character references, and it
-  is the only one with extreme ratios (1:4, 1:8, 4:1, 8:1). Default resolution is 1K
-  (134 credits); pass `--resolution 2K` only when the user wants a larger file.
+  and `nano-banana-3` are the only ones with extreme ratios (1:4, 1:8, 4:1, 8:1). Default
+  resolution is 1K (134 credits); pass `--resolution 2K` only when the user wants a larger file.
+- **`nano-banana-3`**: Google's newest image model. Pick it when the request needs
+  something only it does: a **transparent background** (PNG with alpha, up to 4K), an
+  **8K** render, a **hard-mask edit** (change only the white area of a mask), **web
+  search** grounding for a real product, place or current event, or a deeper
+  **thinking level** for a complex, many-part prompt. Also when the user names "Nano
+  Banana 3" or "the newest model". It takes up to 14 references (10 object + 4
+  character) and the same ratios as `nano-banana-2`, at 1K, 2K, 4K or 8K. Its options are
+  in "Nano Banana 3 options" below. It is not the default: for an ordinary image,
+  `nano-banana-2` stays the pick.
+- **`nano-banana-3-upscale`**: enlarges ONE existing image to 2K, 4K or 8K without
+  changing it, keeping its aspect ratio. No prompt is needed. Use it as a finishing step
+  when the user wants a bigger file, print or "8K" of an image they already have or just
+  made. See "Upscale an image".
 - **`gpt-image-2.5-sunburst`** with `--quality high`: for precise edits of a supplied
   image, and compositions where a reference must be kept faithful (up to 8
   `--reference-image`). It is cheaper (about 106 credits), but in a side-by-side test its
@@ -89,9 +103,10 @@ Static catalog. Pick by intent. Pass the chosen slug as `--model-slug` to
   faithful, use `gpt-image-2.5-sunburst` instead.
 - **`gpt-image-2.5-flare`**: fast drafts and quick iteration.
 
-When two could apply: exact text with no reference → `gpt-image-2`; editing a supplied
-image or keeping a reference faithful → `gpt-image-2.5-sunburst`; otherwise →
-`nano-banana-2`. Constraints change, so before
+When two could apply: transparent background, 8K, a mask, or web search →
+`nano-banana-3`; a bigger copy of an existing image → `nano-banana-3-upscale`; exact
+text with no reference → `gpt-image-2`; editing a supplied image or keeping a reference
+faithful → `gpt-image-2.5-sunburst`; otherwise → `nano-banana-2`. Constraints change, so before
 setting a ratio, resolution or quality, check `clickraft models list --json` →
 `data.models[].constraints.capabilities`.
 
@@ -217,7 +232,8 @@ Use `--reference-image` when the user supplies an arbitrary visual reference
 that is not a trained brand model or a catalog product -- mood boards, style
 references, composition guides, or user-uploaded photos.
 
-Flag: `--reference-image <url|path>`. Repeatable, up to 8 per call.
+Flag: `--reference-image <url|path>`. Repeatable, up to 14 per call; each model has its
+own cap (`nano-banana-3`: 14, `gpt-image-2.5-sunburst`: 8), checked before any charge.
 
 Local file paths are auto-uploaded by the CLI (via the upload primitive) before
 the generation request is sent, which adds about 10 seconds. URLs must be publicly
@@ -265,6 +281,89 @@ clickraft generate create --json --no-wait \
   --prompt "walking down a city street at golden hour, wearing the product"
 ```
 
+## Nano Banana 3 options
+
+These flags work on `nano-banana-3` only (the upscale takes none of them). Leave each
+one out unless the request needs it; the defaults are the usual pick.
+
+| Flag | Values | When |
+|---|---|---|
+| `--thinking-level` | `minimal`, `medium` (default), `high` | `high` for a complex prompt with many parts, exact layouts or several references that must all be honored. It is slower (minutes at 8K) and costs more. `minimal` for fast, cheap drafts. |
+| `--web-search` / `--no-web-search` | on / off (default off) | The image must show something real the model may not know well: a specific product, a building or place, a current event. The model looks it up on Google web and image search first. It costs extra credits. Not for an invented scene. |
+| `--background` | `auto` (default), `transparent` | `transparent` returns a PNG with an alpha channel: cutouts, stickers, logos, assets to place on a website or another image. Only at 4K or below. |
+| `--resolution` | `1K` (default), `2K`, `4K`, `8K` | `8K` only when the user asks for 8K, print or a very large file. 8K takes longer and costs much more. |
+| `--mask-image <png>` | a PNG | A hard-mask edit; see "Edit only part of an image". |
+
+Images go out one per call: for several, submit separate jobs.
+
+A prompt that uses web search names the real thing plainly ("the Eiffel Tower at
+night", "the <exact product name> in its retail box"). Web search does not lift any other
+rule: no celebrity likeness, and no real brand or logo unless it is the user's own.
+
+### Transparent assets
+
+For a cutout, sticker, icon or logo the user will place on something else:
+
+```bash
+clickraft generate create --json --no-wait --model-slug nano-banana-3 \
+  --background transparent --resolution 2K --aspect-ratio 1:1 \
+  --prompt "<subject>, isolated on a fully transparent background, no backdrop, no floor, no cast shadow, clean edges"
+```
+
+To cut out something from a photo (the user's product, a logo), pass that photo as the
+first reference and write "the <subject> from the reference image, exactly as it is,
+isolated on a fully transparent background". Never set `8K` with `transparent`: the
+server refuses it before any charge. Don't send a transparent asset to the upscale
+either (it has no transparent option): render it at the size the user needs, up to 4K.
+When you open the saved PNG, transparent areas may show as black or a checker pattern;
+that is the alpha channel, not a defect.
+
+### Edit only part of an image (mask)
+
+A hard-mask edit changes only the white area of a mask and keeps everything under black
+exactly as it was. Use it for "change only the sky", "replace the shirt", "remove the
+object on the left" when the rest must not move at all.
+
+- The mask is a black-and-white PNG the same size as the image to edit: white = change,
+  black = keep.
+  The user supplies it, or you make one with a local image tool if you have one. A local
+  file must end in `.png`.
+- The image to edit is the FIRST reference image. Further reference images (for example
+  the new object to put in) may follow it.
+- No brand models in a mask edit: their images are sent before the reference images, so
+  the mask would land on the wrong picture. Describe a person in the prompt or pass
+  their photo as a later reference instead.
+- The prompt describes only what goes into the white area ("a warm sunset sky with
+  scattered pink clouds"). Keep the image's own aspect ratio.
+
+```bash
+clickraft generate create --json --no-wait --model-slug nano-banana-3 \
+  --reference-image ./street.png --mask-image ./sky-mask.png --aspect-ratio 3:2 \
+  --prompt "Replace the sky with a warm sunset with scattered pink clouds"
+```
+
+`--mask-image` without a `--reference-image` is refused before anything is uploaded.
+
+No mask, but the user wants a small change? Use a normal edit instead (the image as a
+reference, `gpt-image-2.5-sunburst`). Ask for a mask only when the rest of the image must
+stay untouched pixel for pixel.
+
+### Upscale an image
+
+`nano-banana-3-upscale` takes exactly one image and returns it at 2K, 4K or 8K with the
+same content and aspect ratio. Give it no prompt, no aspect ratio, no brand model and no
+product: the one image is all it takes.
+
+```bash
+clickraft generate create --json --no-wait --model-slug nano-banana-3-upscale \
+  --reference-image "<resultUrl or ./photo.png>" --resolution 8K
+```
+
+(`--model` is an alias of `--model-slug`, so `--model nano-banana-3-upscale` works too.)
+
+Upscale the image the user picked, not every draft. 8K jobs can take several minutes, so
+expect several waits on the same job.
+
 ## Prerequisites
 
 1. CLI installed and authenticated:
@@ -308,11 +407,13 @@ timeout exits non-zero.
 | Flag | Use |
 |---|---|
 | `--aspect-ratio <W:H>` | Always set from "Intent to aspect ratio" (default `1:1`) |
-| `--resolution <1K\|2K\|4K>` | nano-banana models only; omit for gpt-image models (size comes from the ratio) |
+| `--resolution <1K\|2K\|4K\|8K>` | nano-banana models only (`8K` on `nano-banana-3` and its upscale); omit for gpt-image models (size comes from the ratio) |
 | `--quality <tier>` | gpt-image models: `high` for `gpt-image-2.5-sunburst` (its default); `low`/`medium` for drafts |
 | `--brand-model <uuid>[:<pose>]` | Brand model identity; repeatable, up to 3. Bare uuid by default. See "Brand model context" |
 | `--product <uuid>:<imageId>` | Product catalog item; repeatable. See "Product context" |
-| `--reference-image <url\|path>` | Arbitrary reference; repeatable, up to 8. Local paths auto-uploaded. See "Reference image context" |
+| `--reference-image <url\|path>` | Arbitrary reference; repeatable, up to 14 (the model's own cap may be lower). Local paths auto-uploaded. See "Reference image context" |
+| `--mask-image <url\|path>` | `nano-banana-3` hard-mask edit of the first reference image. See "Edit only part of an image" |
+| `--thinking-level`, `--web-search`, `--background` | `nano-banana-3` only. See "Nano Banana 3 options" |
 
 ## Response envelope
 
@@ -351,9 +452,11 @@ Surface cost ONLY when:
    `data.affordable` / `data.blockedReason` say whether the account can run it
    now. It charges nothing. (Needs the CLI release that ships `generate
    estimate`; an older CLI answers "Unknown command".)
-2. **High-cost configuration.** `--resolution 4K`, `nano-banana-pro`, or
+2. **High-cost configuration.** `--resolution 4K` or `8K`, `nano-banana-pro`, `nano-banana-3`
+   with `--thinking-level high` or `--web-search`, or
    `--quality xhigh`/`max` → run `generate estimate` first and say "this will use N
-   credits" before submitting. Don't ask, just inform. `--quality high` on
+   credits" before submitting. Prices of `nano-banana-3` depend on the resolution, the
+   thinking level and web search together, so always read them from the estimate. Don't ask, just inform. `--quality high` on
    `gpt-image-2.5-sunburst` is its normal default and needs no estimate.
 3. **Insufficient balance.** On `E_INSUFFICIENT_CREDITS`, tell the user the
    exact gap and link to billing.
@@ -374,6 +477,13 @@ On failure the envelope returns `ok: false` and the exit code is non-zero. Top e
 | `E_MODEL_NOT_FOUND` | Re-list models with `clickraft models list --json` and pick a different slug. |
 | `E_GEN_CONTENT_REFUSAL` | The model refused the prompt for safety. Ask the user to rephrase. |
 
+`nano-banana-3` inputs that cannot work (8K with a transparent background, a mask with no
+reference image, a mask that is not a PNG, more references than the model takes) are
+refused before any charge. Fix that one input and submit again. If `nano-banana-3` or its
+upscale is not found, the account's server does not offer it yet: tell the user, and
+don't silently swap in another model for a feature only it has (transparent, mask, 8K,
+web search).
+
 Full envelope + exit-code + error-code reference: [docs/ENVELOPE.md on GitHub](https://github.com/clickraft/skills/blob/main/docs/ENVELOPE.md).
 
 ## Compatibility
@@ -384,3 +494,8 @@ Requires `@clickraft/cli` `>= 0.6.0`. The CLI's `compatibility.json` declares th
 `Unknown flag --output` (`E_INPUT_INVALID_FORMAT`, exit 2): rerun the same command
 without `--output`, then fetch `data.resultUrl` with `curl -sSfo <path> <url>` and open
 that file instead.
+
+The `nano-banana-3` options (`--mask-image`, `--thinking-level`, `--web-search`,
+`--background`, `--resolution 8K`, more than 8 `--reference-image`s) and the `--model`
+alias need `@clickraft/cli` `>= 0.28.0`. An older CLI rejects them as unknown flags: ask
+the user to update the CLI rather than dropping the option.

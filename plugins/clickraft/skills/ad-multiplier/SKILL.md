@@ -118,7 +118,7 @@ If a target, range or pairing is ambiguous, ask one bundled mapping question; ne
   returned URL for every version so it is not re-sent. A previous job's
   `data.resultUrl` is also valid.
 - **User reference images.** Local paths or URLs into `--reference-image` (a local path
-  uploads automatically, about 10 s each); up to 8 per call. Catalog products:
+  uploads automatically, about 10 s each); up to 14 per call. Catalog products:
   `clickraft product list --json --search "<name>"`, then pass the primary
   `data.products[].images[].url` as a `--reference-image` so its `@ImageN` position
   stays explicit. The search often returns two products with the same title; titles

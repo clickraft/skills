@@ -8,7 +8,8 @@ description: |
 
   Use when: "generate an image", "create an image", "render an image", "make an
   image", "make a picture", "produce a hero image", "generate a product photo",
-  "render with my brand model", "image from this prompt", "make me a graphic".
+  "render with my brand model", "image from this prompt", "make me a graphic",
+  "transparent PNG", "upscale this to 8K", "edit only this area" (mask).
 
   NOT for: a finished product photoshoot or set (use `product-photoshoot`), a named
   product look like "hero shot" or "flatlay" (use `product-image-presets`), video
@@ -71,8 +72,21 @@ Static catalog. Pick by intent. Pass the chosen slug as `modelSlug` to
 - **`nano-banana-2`**: the default (`isDefault` in `models_list`). Use it for ordinary
   generation, photoreal scenes, a trained identity (`brandModels`) and characters kept
   consistent across images. It takes up to 10 asset and 4 character references, and it
-  is the only one with extreme ratios (1:4, 1:8, 4:1, 8:1). Default resolution is 1K
-  (134 credits); pass `resolution: "2K"` only when the user wants a larger file.
+  and `nano-banana-3` are the only ones with extreme ratios (1:4, 1:8, 4:1, 8:1). Default
+  resolution is 1K (134 credits); pass `resolution: "2K"` only when the user wants a larger file.
+- **`nano-banana-3`**: Google's newest image model. Pick it when the request needs
+  something only it does: a **transparent background** (PNG with alpha, up to 4K), an
+  **8K** render, a **hard-mask edit** (change only the white area of a mask), **web
+  search** grounding for a real product, place or current event, or a deeper
+  **thinking level** for a complex, many-part prompt. Also when the user names "Nano
+  Banana 3" or "the newest model". It takes up to 14 references (10 object + 4
+  character) and the same ratios as `nano-banana-2`, at 1K, 2K, 4K or 8K. Its options are
+  in "Nano Banana 3 options" below. It is not the default: for an ordinary image,
+  `nano-banana-2` stays the pick.
+- **`nano-banana-3-upscale`**: enlarges ONE existing image to 2K, 4K or 8K without
+  changing it, keeping its aspect ratio. No prompt is needed. Use it as a finishing step
+  when the user wants a bigger file, print or "8K" of an image they already have or just
+  made. See "Upscale an image".
 - **`gpt-image-2.5-sunburst`** with `quality: "high"`: for precise edits of a supplied
   image, and compositions where a reference must be kept faithful (up to 8
   `referenceImages`). It is cheaper (about 106 credits), but in a side-by-side test its
@@ -87,9 +101,10 @@ Static catalog. Pick by intent. Pass the chosen slug as `modelSlug` to
   faithful, use `gpt-image-2.5-sunburst` instead.
 - **`gpt-image-2.5-flare`**: fast drafts and quick iteration.
 
-When two could apply: exact text with no reference → `gpt-image-2`; editing a supplied
-image or keeping a reference faithful → `gpt-image-2.5-sunburst`; otherwise →
-`nano-banana-2`. Constraints change, so before
+When two could apply: transparent background, 8K, a mask, or web search →
+`nano-banana-3`; a bigger copy of an existing image → `nano-banana-3-upscale`; exact
+text with no reference → `gpt-image-2`; editing a supplied image or keeping a reference
+faithful → `gpt-image-2.5-sunburst`; otherwise → `nano-banana-2`. Constraints change, so before
 setting a ratio, resolution or quality, check that model's constraints with
 `models_list({ slug })`.
 
@@ -204,8 +219,9 @@ Use `referenceImages` when the user supplies an arbitrary visual reference
 that is not a trained brand model or a catalog product -- mood boards, style
 references, composition guides, or user-uploaded photos.
 
-Field: `referenceImages: [url, …]`, up to 8 per call. Only http(s) URLs work: publicly
-accessible links, earlier result URLs, or uploaded files.
+Field: `referenceImages: [url, …]`, up to 14 per call; each model has its own cap
+(`nano-banana-3`: 14, `gpt-image-2.5-sunburst`: 8), checked before any charge. Only
+http(s) URLs work: publicly accessible links, earlier result URLs, or uploaded files.
 
 For a file the user attached or has on their device, call
 `upload_widget({ accept: "image", maxFiles, label })` as the only tool in that turn, then
@@ -253,6 +269,90 @@ generate_create({ modelSlug: "nano-banana-2",
   requestId: "<unique id>" })
 ```
 
+## Nano Banana 3 options
+
+These fields work on `nano-banana-3` only (the upscale takes none of them). Leave each
+one out unless the request needs it; the defaults are the usual pick.
+
+| Field | Values | When |
+|---|---|---|
+| `thinkingLevel` | `minimal`, `medium` (default), `high` | `high` for a complex prompt with many parts, exact layouts or several references that must all be honored. It is slower (minutes at 8K) and costs more. `minimal` for fast, cheap drafts. |
+| `webSearch` | `true` / `false` (default off) | The image must show something real the model may not know well: a specific product, a building or place, a current event. The model looks it up on Google web and image search first. It costs extra credits. Not for an invented scene. |
+| `background` | `auto` (default), `transparent` | `transparent` returns a PNG with an alpha channel: cutouts, stickers, logos, assets to place on a website or another image. Only at 4K or below. |
+| `resolution` | `1K` (default), `2K`, `4K`, `8K` | `8K` only when the user asks for 8K, print or a very large file. 8K takes longer and costs much more. |
+| `maskImage` | a PNG | A hard-mask edit; see "Edit only part of an image". |
+
+Images go out one per call: for several, submit separate jobs.
+
+A prompt that uses web search names the real thing plainly ("the Eiffel Tower at
+night", "the <exact product name> in its retail box"). Web search does not lift any other
+rule: no celebrity likeness, and no real brand or logo unless it is the user's own.
+
+### Transparent assets
+
+For a cutout, sticker, icon or logo the user will place on something else:
+
+```
+generate_create({ modelSlug: "nano-banana-3", background: "transparent",
+  resolution: "2K", aspectRatio: "1:1",
+  prompt: "<subject>, isolated on a fully transparent background, no backdrop, no floor, no cast shadow, clean edges",
+  requestId: "<unique id>" })
+```
+
+To cut out something from a photo (the user's product, a logo), pass that photo as the
+first reference and write "the <subject> from the reference image, exactly as it is,
+isolated on a fully transparent background". Never set `8K` with `transparent`: the
+server refuses it before any charge. Don't send a transparent asset to the upscale
+either (it has no transparent option): render it at the size the user needs, up to 4K.
+The preview may show transparent areas as black, white or a checker pattern;
+that is the alpha channel, not a defect.
+
+### Edit only part of an image (mask)
+
+A hard-mask edit changes only the white area of a mask and keeps everything under black
+exactly as it was. Use it for "change only the sky", "replace the shirt", "remove the
+object on the left" when the rest must not move at all.
+
+- The mask is a black-and-white PNG the same size as the image to edit: white = change,
+  black = keep.
+  The user supplies it: collect it with `upload_widget` like any image.
+- The image to edit is the FIRST reference image. Further reference images (for example
+  the new object to put in) may follow it.
+- No brand models in a mask edit: their images are sent before the reference images, so
+  the mask would land on the wrong picture. Describe a person in the prompt or pass
+  their photo as a later reference instead.
+- The prompt describes only what goes into the white area ("a warm sunset sky with
+  scattered pink clouds"). Keep the image's own aspect ratio.
+
+```
+generate_create({ modelSlug: "nano-banana-3",
+  referenceImages: ["<URL of the image to edit>"], maskImage: "<URL of the PNG mask>",
+  aspectRatio: "3:2",
+  prompt: "Replace the sky with a warm sunset with scattered pink clouds",
+  requestId: "<unique id>" })
+```
+
+`maskImage` must be an http(s) URL, and it needs a `referenceImages` entry to edit.
+
+No mask, but the user wants a small change? Use a normal edit instead (the image as a
+reference, `gpt-image-2.5-sunburst`). Ask for a mask only when the rest of the image must
+stay untouched pixel for pixel.
+
+### Upscale an image
+
+`nano-banana-3-upscale` takes exactly one image and returns it at 2K, 4K or 8K with the
+same content and aspect ratio. Give it no prompt, no aspect ratio, no brand model and no
+product: the one image is all it takes.
+
+```
+generate_create({ modelSlug: "nano-banana-3-upscale",
+  referenceImages: ["<resultUrl or uploaded image URL>"], resolution: "8K",
+  requestId: "<unique id>" })
+```
+
+Upscale the image the user picked, not every draft. 8K jobs can take several minutes, so
+expect several waits on the same job.
+
 ## Prerequisites
 
 1. The Clickraft connector is connected. If a call fails with `AUTH_TOKEN_MISSING` or
@@ -286,11 +386,13 @@ same `jobId` and never re-create the job.
 | Field | Use |
 |---|---|
 | `aspectRatio` | Always set from "Intent to aspect ratio" (default `1:1`) |
-| `resolution` (`1K`, `2K`, `4K`) | nano-banana models only; omit for gpt-image models (size comes from the ratio) |
+| `resolution` (`1K`, `2K`, `4K`, `8K`) | nano-banana models only (`8K` on `nano-banana-3` and its upscale); omit for gpt-image models (size comes from the ratio) |
 | `quality` | gpt-image models: `high` for `gpt-image-2.5-sunburst` (its default); `low`/`medium` for drafts |
 | `brandModels: [{ id, imageType? }]` | Brand model identity; up to 3. Only the `id` by default. See "Brand model context" |
 | `products: [{ id, imageId? }]` | Product catalog item. See "Product context" |
-| `referenceImages: [url, …]` | Arbitrary reference; up to 8. URLs only. See "Reference image context" |
+| `referenceImages: [url, …]` | Arbitrary reference; up to 14 (the model's own cap may be lower). URLs only. See "Reference image context" |
+| `maskImage` | `nano-banana-3` hard-mask edit of the first reference image. See "Edit only part of an image" |
+| `thinkingLevel`, `webSearch`, `background` | `nano-banana-3` only. See "Nano Banana 3 options" |
 | `requestId` | Your own id for this intended generation; reuse it only to retry the same job |
 | `timeoutSeconds` | How long `generate_create` holds before returning (default 25) |
 
@@ -315,9 +417,11 @@ Surface cost ONLY when:
 1. **User asks.** Call `generate_estimate` with the SAME fields you would pass to
    `generate_create` and quote `creditCost`; `affordable` / `blockedReason` say whether
    the account can run it now. It charges nothing.
-2. **High-cost configuration.** `resolution: "4K"`, `nano-banana-pro`, or
+2. **High-cost configuration.** `resolution` `4K` or `8K`, `nano-banana-pro`, `nano-banana-3`
+   with `thinkingLevel: "high"` or `webSearch: true`, or
    `quality` `xhigh`/`max` → call `generate_estimate` first and say "this will use N
-   credits" before submitting. Don't ask, just inform. `quality: "high"` on
+   credits" before submitting. Prices of `nano-banana-3` depend on the resolution, the
+   thinking level and web search together, so always read them from the estimate. Don't ask, just inform. `quality: "high"` on
    `gpt-image-2.5-sunburst` is its normal default and needs no estimate.
 3. **Insufficient balance.** On `INSUFFICIENT_CREDITS`, tell the user the
    exact gap and give the pricing link from the error.
@@ -338,6 +442,13 @@ A failed call returns its error text as `Error [CODE] (HTTP n)`. Top codes for t
 | `RATE_LIMITED` | Wait a moment and retry once with the same `requestId`. |
 | `MODEL_NOT_FOUND` | Call `models_list({ category: "image" })` and pick a different slug. |
 | `GEN_CONTENT_REFUSAL` | The model refused the prompt for safety. Ask the user to rephrase. |
+
+`nano-banana-3` inputs that cannot work (8K with a transparent background, a mask with no
+`referenceImages`, a mask that is not a PNG, more references than the model takes) are
+refused before any charge. Fix that one input and submit again. If `nano-banana-3` or its
+upscale is not found, or `generate_create` has no `maskImage`, `thinkingLevel`,
+`webSearch` or `background` field, the connector is not updated yet: tell the user, and
+don't silently swap in another model for a feature only it has.
 
 A job still `queued` or `processing` when a wait ends is not an error: call
 `generate_wait` again with the same `jobId`; never re-create it.

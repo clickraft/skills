@@ -119,7 +119,7 @@ If a target, range or pairing is ambiguous, ask one bundled mapping question; ne
   uploaded URL. Upload it once and reuse that URL in `referenceVideos` for every
   version. A previous job's `resultUrl` is also valid. A link to an outside site
   (a video platform, a shop page) is rejected — ask the user to upload the file instead.
-- **User reference images.** URLs into `referenceImages`, up to 8 per call. For the
+- **User reference images.** URLs into `referenceImages`, up to 14 per call. For the
   user's own files, one `upload_widget({ accept: 'image', maxFiles: <count> })` turn
   collects them all; never ask for base64. Catalog products:
   `product_list({ search: '<name>' })`, then pass the primary
