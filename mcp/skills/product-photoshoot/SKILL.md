@@ -169,8 +169,8 @@ file says, and you tell the user in the delivery line.
 Two steps leave the locked model, and only when the user asks for them. Run them on the
 final, checked image of an index, after the set is done:
 
-- **Transparent cutout** ("transparent background", "PNG with no background", "cutout
-  for my store"): `nano-banana-3` with `background: "transparent"`, the index's final
+- **Transparent cutout** ("transparent background", "PNG with no background", "a
+  cutout"; a white catalog background is a `product-shot`, not this): `nano-banana-3` with `background: "transparent"`, the index's final
   result as the only reference, the same ratio, `resolution: "2K"` (or `4K`; transparent stops
   at 4K). Prompt: `The exact product from the reference image, unchanged in shape,
   color, logo and label text, isolated on a fully transparent background. No backdrop, no

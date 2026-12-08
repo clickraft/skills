@@ -403,8 +403,8 @@ one out unless the request needs it; the defaults are the usual pick.
 Images go out one per call: for several, submit separate jobs.
 
 A prompt that uses web search names the real thing plainly ("the Eiffel Tower at
-night", "the <exact product name> in its retail box"). Web search does not lift any other
-rule: no celebrity likeness, and no real brand or logo unless it is the user's own.
+night", "the <exact product name> in its retail box"). Web search does not lift the
+likeness rule: never use it to render a real person's face.
 
 ### Transparent assets
 
@@ -460,7 +460,9 @@ object on the left" when the rest must not move at all.
   the mask would land on the wrong picture. Describe a person in the prompt or pass
   their photo as a later reference instead.
 - The prompt describes only what goes into the white area ("a warm sunset sky with
-  scattered pink clouds"). Keep the image's own aspect ratio.
+  scattered pink clouds").
+- Set the aspect ratio to the image's own (the nearest supported one), not from "Intent
+  to aspect ratio": the ratio is sent to the model, and a wrong one reframes the image.
 
 <cli>
 ```bash
@@ -585,7 +587,7 @@ same `jobId` and never re-create the job.
 
 | <cli>Flag</cli><mcp>Field</mcp> | Use |
 |---|---|
-| <cli>`--aspect-ratio <W:H>`</cli><mcp>`aspectRatio`</mcp> | Always set from "Intent to aspect ratio" (default `1:1`) |
+| <cli>`--aspect-ratio <W:H>`</cli><mcp>`aspectRatio`</mcp> | Always set from "Intent to aspect ratio" (default `1:1`); a mask edit uses the edited image's ratio, and the upscale takes none |
 | <cli>`--resolution <1K\|2K\|4K\|8K>`</cli><mcp>`resolution` (`1K`, `2K`, `4K`, `8K`)</mcp> | nano-banana models only (`8K` on `nano-banana-3` and its upscale); omit for gpt-image models (size comes from the ratio) |
 | <cli>`--quality <tier>`</cli><mcp>`quality`</mcp> | gpt-image models: `high` for `gpt-image-2.5-sunburst` (its default); `low`/`medium` for drafts |
 | <cli>`--brand-model <uuid>[:<pose>]`</cli><mcp>`brandModels: [{ id, imageType? }]`</mcp> | Brand model identity; <cli>repeatable, </cli>up to 3. <cli>Bare uuid</cli><mcp>Only the `id`</mcp> by default. See "Brand model context" |

@@ -297,8 +297,8 @@ one out unless the request needs it; the defaults are the usual pick.
 Images go out one per call: for several, submit separate jobs.
 
 A prompt that uses web search names the real thing plainly ("the Eiffel Tower at
-night", "the <exact product name> in its retail box"). Web search does not lift any other
-rule: no celebrity likeness, and no real brand or logo unless it is the user's own.
+night", "the <exact product name> in its retail box"). Web search does not lift the
+likeness rule: never use it to render a real person's face.
 
 ### Transparent assets
 
@@ -334,7 +334,9 @@ object on the left" when the rest must not move at all.
   the mask would land on the wrong picture. Describe a person in the prompt or pass
   their photo as a later reference instead.
 - The prompt describes only what goes into the white area ("a warm sunset sky with
-  scattered pink clouds"). Keep the image's own aspect ratio.
+  scattered pink clouds").
+- Set the aspect ratio to the image's own (the nearest supported one), not from "Intent
+  to aspect ratio": the ratio is sent to the model, and a wrong one reframes the image.
 
 ```bash
 clickraft generate create --json --no-wait --model-slug nano-banana-3 \
@@ -406,7 +408,7 @@ timeout exits non-zero.
 
 | Flag | Use |
 |---|---|
-| `--aspect-ratio <W:H>` | Always set from "Intent to aspect ratio" (default `1:1`) |
+| `--aspect-ratio <W:H>` | Always set from "Intent to aspect ratio" (default `1:1`); a mask edit uses the edited image's ratio, and the upscale takes none |
 | `--resolution <1K\|2K\|4K\|8K>` | nano-banana models only (`8K` on `nano-banana-3` and its upscale); omit for gpt-image models (size comes from the ratio) |
 | `--quality <tier>` | gpt-image models: `high` for `gpt-image-2.5-sunburst` (its default); `low`/`medium` for drafts |
 | `--brand-model <uuid>[:<pose>]` | Brand model identity; repeatable, up to 3. Bare uuid by default. See "Brand model context" |
