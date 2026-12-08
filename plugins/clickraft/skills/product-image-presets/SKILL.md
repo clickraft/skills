@@ -196,8 +196,9 @@ Never resubmit a job that timed out: wait on the same jobId again.
 Two extras run on `nano-banana-3`, only when the user asks for them. They are not
 presets and they never replace one: a preset still renders on its locked settings.
 
-**Transparent cutout** ("transparent background", "PNG cutout", "no background", "for my
-website / Amazon / a sticker"): the product alone with an alpha channel. Use the
+**Transparent cutout** ("transparent background", "PNG cutout", "no background", "a
+sticker"): the product alone with an alpha channel. A plain white store or marketplace
+photo is `minimalist-white`, not a cutout. Use the
 product photo (or a finished preset result, when the user wants that look cut out) as
 the only reference:
 
