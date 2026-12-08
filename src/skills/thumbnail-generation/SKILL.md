@@ -268,7 +268,10 @@ generate_create({ modelSlug: "nano-banana-3-upscale",
 </mcp>
 
 Upscale the final picked image only (after any tweaks and baked text), and estimate it
-first. 8K takes several minutes; keep waiting on the same job.
+first. The upscale enlarges at most 4× per edge, so 8K needs a source of about 2.1 MP or
+more: a 4K main render and a 16:9 tweak (2048 x 1152) qualify; a smaller source is
+refused before the model runs and refunded, so then upscale to 4K instead and say so.
+8K takes several minutes; keep waiting on the same job.
 
 ## Invocation
 

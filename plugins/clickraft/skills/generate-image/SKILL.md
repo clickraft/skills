@@ -88,7 +88,8 @@ Static catalog. Pick by intent. Pass the chosen slug as `--model-slug` to
 - **`nano-banana-3-upscale`**: enlarges ONE existing image to 2K, 4K or 8K without
   changing it, keeping its aspect ratio. No prompt is needed. Use it as a finishing step
   when the user wants a bigger file, print or "8K" of an image they already have or just
-  made. See "Upscale an image".
+  made. It enlarges at most 4× per edge, so 8K needs a 2K or larger source. See
+  "Upscale an image".
 - **`gpt-image-2.5-sunburst`** with `--quality high`: for precise edits of a supplied
   image, and compositions where a reference must be kept faithful (up to 8
   `--reference-image`). It is cheaper (about 106 credits), but in a side-by-side test its
@@ -356,9 +357,22 @@ stay untouched pixel for pixel.
 same content and aspect ratio. Give it no prompt, no aspect ratio, no brand model and no
 product: the one image is all it takes.
 
+It enlarges an image at most 4× per edge, so the source size decides the highest target:
+
+| Target | Smallest source | In practice |
+|---|---|---|
+| `8K` | about 2.1 MP (1360×1700 passes, 1120×1400 does not) | a 2K or larger render |
+| `4K` | about 0.5 MP | any 1K image |
+| `2K` | about 0.13 MP | almost any image |
+
+A 1K image (the `nano-banana-2` default) goes to 4K at most. When the user wants 8K of
+something not yet made, render it at 2K or larger first, then upscale. A source too small
+for the target is refused before the model runs and the credits are refunded: pick the
+next size down and say so in one line.
+
 ```bash
 clickraft generate create --json --no-wait --model-slug nano-banana-3-upscale \
-  --reference-image "<resultUrl or ./photo.png>" --resolution 8K
+  --reference-image "<resultUrl of a 2K+ image, or ./photo.png>" --resolution 8K
 ```
 
 (`--model` is an alias of `--model-slug`, so `--model nano-banana-3-upscale` works too.)
