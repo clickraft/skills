@@ -178,7 +178,9 @@ final, checked image of an index, after the set is done:
   (lifestyle, on-model) is not cut out; say so.
 - **8K** ("8K", "print", "billboard", "highest resolution"): `nano-banana-3-upscale` with
   the index's final result as the only reference and `resolution: "8K"` (or `4K`), no
-  prompt, no ratio. It keeps the image as it is. Never upscale a transparent cutout.
+  prompt, no ratio. It keeps the image as it is. It enlarges at most 4× per edge and 8K
+  needs a source of about 2.1 MP; the 2K finals of this skill are large enough. Never
+  upscale a transparent cutout.
 
 Both count as an extra submission on that index but not toward its refinement budget.
 They cost more than a 2K image: estimate and state the cost first. Deliver the finished

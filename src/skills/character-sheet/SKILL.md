@@ -183,7 +183,8 @@ resolutions).
   turnaround with expressions) and panels drift. <cli>`--resolution 2K`</cli><mcp>`resolution: "2K"`</mcp>, `4K` or, on request, `8K`.
   A single cutout of the character for a game or a website: <cli>`--background transparent`</cli><mcp>`background: "transparent"`</mcp>
   (up to 4K). To enlarge a finished sheet without re-rendering it, use
-  `nano-banana-3-upscale` (one image, 2K/4K/8K, no prompt).
+  `nano-banana-3-upscale` (one image, 2K/4K/8K, no prompt). It enlarges at most 4× per
+  edge: 8K needs a 2K or larger sheet; a 1K sheet goes to 4K at most.
 - **`gpt-image-2.5-sunburst`** — alternative when a supplied photo must be followed very
   closely (strong subject preservation, up to 8 refs). <cli>`--quality high`</cli><mcp>`quality: "high"`</mcp>; no
   <cli>`--resolution`</cli><mcp>`resolution`</mcp> (size follows the ratio).

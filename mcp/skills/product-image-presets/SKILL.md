@@ -60,7 +60,7 @@ widget; do not paste its URL. Reply with one line describing what the image show
 
 Do not change model or quality to make a request cheaper or faster. The only permitted
 swaps are the error fallback in "Error handling" and the two finishing steps the user
-asks for by name (transparent cutout, 8K), in "Finishing steps".
+asks for by name (transparent cutout, bigger file), in "Finishing steps".
 
 ## UX rules
 
@@ -224,18 +224,27 @@ A catalog product goes in as `products` instead of the reference. Use `4K` when 
 a larger cutout; transparent stops at 4K. Transparent areas may look black or checkered
 in a preview: that is the alpha channel. Check the edges and the label as usual.
 
-**8K hero** ("8K", "print", "billboard", "bigger file"): first render the preset as
-usual, check it, then upscale the kept image once with `nano-banana-3-upscale`:
+**Bigger file** ("8K", "4K", "print", "billboard", "bigger file"): first render the
+preset as usual, check it, then upscale the kept image once with
+`nano-banana-3-upscale`. It enlarges at most 4× per edge, and 8K needs a source of about
+2.1 MP. Presets render at 1–2.4 MP, so the target follows the preset's ratio:
+
+| Preset ratio (size) | Highest target |
+|---|---|
+| 16:9 or 9:16 (2048×1152) | `8K` |
+| every other ratio, including the 3:4 default (1152×1536) | `4K` |
 
 ```text
 generate_create({ modelSlug: "nano-banana-3-upscale",
-  referenceImages: ["<kept preset resultUrl>"], resolution: "8K",
+  referenceImages: ["<kept preset resultUrl>"], resolution: "4K",
   requestId: "<new id>", timeoutSeconds: 60 })
 ```
 
-No prompt and no aspect ratio: the upscale keeps the image's content and ratio. Use `4K`
-if the user asks for 4K. Don't upscale a transparent cutout. 8K jobs can take several
-minutes; keep waiting on the same job. Deliver the upscaled image in place of the
+When the user asks for 8K of a preset that reaches only 4K, deliver the 4K upscale and
+say in one line that 8K needs a wider 16:9 or 9:16 render. A size the source cannot reach
+is refused before the model runs and refunded; then use the next size down. No prompt and
+no aspect ratio: the upscale keeps the image's content and ratio. Don't upscale a
+transparent cutout. 8K jobs can take several minutes; keep waiting on the same job. Deliver the upscaled image in place of the
 original.
 
 Both steps cost more than a preset: estimate first (see "Cost handling"). If
@@ -321,7 +330,7 @@ Never ask about format, quality, style, props or wording.
 
 One image at 3:4 high quality costs about 98 credits; square about 106, 16:9 or 9:16
 about 85. Do not pre-estimate a single preset image. Always estimate a finishing step
-(transparent cutout, 8K upscale) before submitting it and say the cost, since it runs on
+(transparent cutout, upscale) before submitting it and say the cost, since it runs on
 another model with its own price. For more than 3 images in one request, run
 `generate_estimate` with the same fields once, multiply by the count, and
 state the total before submitting. Do not ask, inform. If the user asks the price, run

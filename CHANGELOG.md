@@ -14,8 +14,11 @@ their options.
     (`--thinking-level` / `thinkingLevel`, `--web-search` / `webSearch`,
     `--background` / `background`, `--mask-image` / `maskImage`), and recipes for
     transparent assets, mask edits of the first reference image and 2K/4K/8K upscales.
-  - `product-image-presets` and `product-photoshoot`: a transparent cutout and an 8K
-    upscale as finishing steps the user asks for by name. The locked models are
+    The upscale enlarges at most 4× per edge, so 8K needs a 2K or larger source (about
+    2.1 MP) and a 1K image goes to 4K at most.
+  - `product-image-presets` and `product-photoshoot`: a transparent cutout and an
+    upscale as finishing steps the user asks for by name. A photoshoot's 2K finals reach
+    8K; a preset reaches 8K only at 16:9 or 9:16, otherwise 4K. The locked models are
     unchanged.
   - `thumbnail-generation`: a main render on `nano-banana-3` with web search for a
     real-world subject that has no photo, and an 8K upscale of the picked image.
