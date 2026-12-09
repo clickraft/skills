@@ -17,7 +17,7 @@ Clickraft MCP server re-syncs `mcp/bundle.json` from this tag and is deployed.
 - `generate-image`: GPT Image 2.6 prices its quality tiers differently from 2.5. At `high`
   (the default), `xhigh` and `max` the price is the same, so the quoted prices (about 106
   credits square, 98 at 3:4, 85 at 16:9 or 9:16) still hold. `low` is about half of `high`
-  and `medium` saves under a fifth, so `low` is the only draft tier worth naming; the old
+  and `medium` saves only about a fifth, so `low` is the only draft tier worth naming; the old
   "`low`/`medium` for drafts" line is gone. Flare is described as faster than Sunburst
   at the same price, not as a cheap draft model. The 2.6 `complexity` setting is noted as
   not settable from the CLI or MCP.

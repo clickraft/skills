@@ -405,7 +405,7 @@ same `jobId` and never re-create the job.
 |---|---|
 | `aspectRatio` | Always set from "Intent to aspect ratio" (default `1:1`); a mask edit uses the edited image's ratio, and the upscale takes none |
 | `resolution` (`1K`, `2K`, `4K`, `8K`) | nano-banana models only (`8K` on `nano-banana-3` and its upscale); omit for gpt-image models (size comes from the ratio) |
-| `quality` | gpt-image models: `high` for `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare` (their default). Their tiers are `low`, `medium`, `high`, `xhigh`, `max`. For a throwaway draft only `low` saves much (about half of `high`); `medium` saves under a fifth, so it is rarely worth it. `xhigh` and `max` cost about 2× and 4× `high`: see "Cost handling". The models list also shows a `complexity` setting for GPT Image 2.6; `generate_create` cannot set it, so leave it at its default |
+| `quality` | gpt-image models: `high` for `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare` (their default). Their tiers are `low`, `medium`, `high`, `xhigh`, `max`. For a throwaway draft only `low` saves much (about half of `high`); `medium` saves only about a fifth, so it is rarely worth it. `xhigh` and `max` cost about 2× and 4× `high`: see "Cost handling". The models list also shows a `complexity` setting for GPT Image 2.6; `generate_create` cannot set it, so leave it at its default |
 | `brandModels: [{ id, imageType? }]` | Brand model identity; up to 3. Only the `id` by default. See "Brand model context" |
 | `products: [{ id, imageId? }]` | Product catalog item. See "Product context" |
 | `referenceImages: [url, …]` | Arbitrary reference; up to 14 (the model's own cap may be lower). URLs only. See "Reference image context" |

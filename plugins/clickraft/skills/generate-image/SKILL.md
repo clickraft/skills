@@ -426,7 +426,7 @@ timeout exits non-zero.
 |---|---|
 | `--aspect-ratio <W:H>` | Always set from "Intent to aspect ratio" (default `1:1`); a mask edit uses the edited image's ratio, and the upscale takes none |
 | `--resolution <1K\|2K\|4K\|8K>` | nano-banana models only (`8K` on `nano-banana-3` and its upscale); omit for gpt-image models (size comes from the ratio) |
-| `--quality <tier>` | gpt-image models: `high` for `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare` (their default). Their tiers are `low`, `medium`, `high`, `xhigh`, `max`. For a throwaway draft only `low` saves much (about half of `high`); `medium` saves under a fifth, so it is rarely worth it. `xhigh` and `max` cost about 2× and 4× `high`: see "Cost handling". The models list also shows a `complexity` setting for GPT Image 2.6; the CLI cannot set it, so leave it at its default |
+| `--quality <tier>` | gpt-image models: `high` for `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare` (their default). Their tiers are `low`, `medium`, `high`, `xhigh`, `max`. For a throwaway draft only `low` saves much (about half of `high`); `medium` saves only about a fifth, so it is rarely worth it. `xhigh` and `max` cost about 2× and 4× `high`: see "Cost handling". The models list also shows a `complexity` setting for GPT Image 2.6; the CLI cannot set it, so leave it at its default |
 | `--brand-model <uuid>[:<pose>]` | Brand model identity; repeatable, up to 3. Bare uuid by default. See "Brand model context" |
 | `--product <uuid>:<imageId>` | Product catalog item; repeatable. See "Product context" |
 | `--reference-image <url\|path>` | Arbitrary reference; repeatable, up to 14 (the model's own cap may be lower). Local paths auto-uploaded. See "Reference image context" |
