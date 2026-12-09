@@ -2,6 +2,29 @@
 
 All notable changes to Clickraft Skills are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] — Unreleased
+
+Needs `@clickraft/cli` `>= 0.28.0` (unchanged). The MCP flavour reaches chat agents when the
+Clickraft MCP server re-syncs `mcp/bundle.json` from this tag and is deployed.
+
+### Changed
+- **GPT Image 2.6 replaces GPT Image 2.5.** Every skill that named `gpt-image-2.5-sunburst`
+  or `gpt-image-2.5-flare` now names `gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`:
+  `generate-image`, `product-image-presets` (and its five preset references),
+  `thumbnail-generation` (tweak and 3D logo), `character-sheet` and `ugc-video` (board and
+  cleanup). The 2.5 models are deprecated on the platform. The `MODEL_NOT_FOUND` fallback
+  in `product-image-presets` is now Sunburst → Flare on 2.6.
+- `generate-image`: GPT Image 2.6 prices its quality tiers differently from 2.5. At `high`
+  (the default), `xhigh` and `max` the price is the same, so the quoted prices (about 106
+  credits square, 98 at 3:4, 85 at 16:9 or 9:16) still hold. `low` is about half of `high`
+  and `medium` saves under a fifth, so `low` is the only draft tier worth naming; the old
+  "`low`/`medium` for drafts" line is gone. Flare is described as faster than Sunburst
+  at the same price, not as a cheap draft model. The 2.6 `complexity` setting is noted as
+  not settable from the CLI or MCP.
+- `generate-image`: the photoreal comparison that was made against 2.5 is no longer
+  quoted; `nano-banana-2` stays the pick for photoreal scenes.
+- All manifests and VERSION bumped to `0.10.0`.
+
 ## [0.9.0] — 2026-12-09
 
 Needs `@clickraft/cli` `>= 0.28.0`. The MCP flavour reaches chat agents when the Clickraft

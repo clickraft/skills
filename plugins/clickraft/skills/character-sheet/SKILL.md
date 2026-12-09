@@ -1,5 +1,5 @@
 ---
-version: 0.9.0
+version: 0.10.0
 name: character-sheet
 description: |
   Build a consistent character sheet (model sheet, turnaround, expression sheet,

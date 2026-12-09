@@ -1,5 +1,5 @@
 ---
-version: 0.9.0
+version: 0.10.0
 name: clickraft-workflow-authoring
 description: |
   Author a multi-node Clickraft workflow graph from a natural-language request. Creates a

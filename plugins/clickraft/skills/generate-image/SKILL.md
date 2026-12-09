@@ -1,5 +1,5 @@
 ---
-version: 0.9.0
+version: 0.10.0
 name: generate-image
 description: |
   Generate a single image with Clickraft. Invokes `clickraft generate create` with an

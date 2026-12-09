@@ -1,5 +1,5 @@
 ---
-version: 0.9.0
+version: 0.10.0
 name: ugc-video
 description: |
   Produce a creator-style (UGC) short video with Clickraft: one continuous
