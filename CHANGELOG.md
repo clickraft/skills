@@ -2,10 +2,11 @@
 
 All notable changes to Clickraft Skills are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.9.0] — Unreleased
+## [0.9.0] — 2026-12-09
 
-Ships after the server release that adds the two models and the CLI/MCP release that adds
-their options.
+Needs `@clickraft/cli` `>= 0.28.0`. The MCP flavour reaches chat agents when the Clickraft
+MCP server re-syncs `mcp/bundle.json` from this tag and is deployed with the build that
+accepts the new fields.
 
 ### Added
 - **Nano Banana 3** (`nano-banana-3`, `nano-banana-3-upscale`) in the CLI and MCP flavours.
