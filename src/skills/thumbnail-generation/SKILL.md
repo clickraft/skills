@@ -213,8 +213,9 @@ Before every `generate_create` or `generate_batch`, confirm:
 | Main render, real-world subject | `nano-banana-3` | <cli>`--resolution 4K --web-search`, `--aspect-ratio`</cli><mcp>`resolution: "4K"`, `webSearch: true`, `aspectRatio`</mcp>; only as in "Real-world subjects" |
 | 8K master (on request) | `nano-banana-3-upscale` | <cli>picked `resultUrl` as the only `--reference-image`, `--resolution 8K`, no prompt</cli><mcp>picked `resultUrl` as the only `referenceImages` entry, `resolution: "8K"`, no prompt</mcp> |
 
-Do not use `nano-banana-2` for the main render; this skill always uses the top tier. Do
-not use `gpt-image-2` for the 3D logo or tweaks here: they need an input image, so use
+Do not use `nano-banana-2`, or `nano-banana-3` outside the real-world-subject case, for the
+main render: this skill always uses the top tier, even though `nano-banana-3` is the
+default elsewhere. Do not use `gpt-image-2` for the 3D logo or tweaks here: they need an input image, so use
 `gpt-image-2.6-sunburst`. If a slug is rejected or a constraint matters (ratio, reference
 <cli>
 count), check `clickraft models list --json --category image` and read

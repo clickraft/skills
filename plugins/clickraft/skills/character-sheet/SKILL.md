@@ -39,7 +39,7 @@ Two modes:
 ## Quick start
 
 ```bash
-clickraft generate create --json --no-wait --model-slug nano-banana-2 --resolution 2K \
+clickraft generate create --json --no-wait --model-slug nano-banana-3 --resolution 2K \
   --aspect-ratio 16:9 --prompt "<assembled sheet prompt>"
 clickraft generate wait <data.jobId> --json --output ./clickraft-output/
 ```
@@ -146,14 +146,10 @@ Check the live catalog when a choice depends on constraints:
 `clickraft models list --category image --json` → `data.models[]`
 (`constraints.capabilities`: allowed `aspectRatio` and `resolution` values).
 
-- **`nano-banana-2`** — default for every style. `--resolution 2K` (sheets have many small
-  faces; 1K loses them). Accepts reference images and brand models.
-- **`nano-banana-pro`** — escalation: the user asks for best/highest quality, wants 4K,
-  or a `nano-banana-2` sheet drifted (faces differ between panels). `--resolution 2K` or
-  `4K`.
-- **`nano-banana-3`** — for a sheet with many references or panels: up to 4 character
-  references (photos of the one character from several angles) plus up to 10 object
-  references (outfit pieces, props, a style frame).
+- **`nano-banana-3`** — default for every style. `--resolution 2K` (sheets have many small
+  faces; 1K loses them). Accepts brand models and up to 4 character references (photos
+  of the one character from several angles) plus up to 10 object references (outfit
+  pieces, props, a style frame).
   Name in the prompt what each image is ("image 1 and 2: the character's face; image 3:
   the jacket"). Add `--thinking-level high` when the layout is dense (wardrobe, triple, a
   turnaround with expressions) and panels drift. `--resolution 2K`, `4K` or, on request, `8K`.
@@ -161,11 +157,16 @@ Check the live catalog when a choice depends on constraints:
   (up to 4K). To enlarge a finished sheet without re-rendering it, use
   `nano-banana-3-upscale` (one image, 2K/4K/8K, no prompt). It enlarges at most 4× per
   edge: 8K needs a 2K or larger sheet; a 1K sheet goes to 4K at most.
+- **`nano-banana-pro`** — escalation: the user asks for best/highest quality, or a
+  `nano-banana-3` sheet drifted (faces differ between panels) even at the `high` thinking
+  level. `--resolution 2K` or `4K`.
+- **`nano-banana-2`** — the previous default: faster, same reference caps, up to 4K. Only
+  when the user names it, or when `nano-banana-3` is not offered yet.
 - **`gpt-image-2.6-sunburst`** — alternative when a supplied photo must be followed very
   closely (strong subject preservation, up to 8 refs). `--quality high`; no
   `--resolution` (size follows the ratio).
 
-A user-named slug always wins; the CLI validates it. Neither default model takes a
+A user-named slug always wins; the CLI validates it. None of these models takes a
 separate negative-prompt field, so the exclusion tail stays inline in the prompt.
 
 ## Identity input
@@ -201,7 +202,7 @@ outlive the agent shell and orphan the job):
 
 ```bash
 clickraft generate create --json --no-wait \
-  --model-slug nano-banana-2 --resolution 2K --aspect-ratio 16:9 \
+  --model-slug nano-banana-3 --resolution 2K --aspect-ratio 16:9 \
   [--brand-model <uuid>] [--reference-image <url|path>] \
   --prompt "<assembled sheet prompt>"
 clickraft generate wait <data.jobId> --json --output ./clickraft-output/

@@ -3,7 +3,7 @@ version: 0.10.0
 name: generate-image
 description: |
   Generate a single image with Clickraft. Invokes `clickraft generate create` with an
-  AI model slug (e.g. nano-banana-2) and a text prompt, saves the result locally so the
+  AI model slug (e.g. nano-banana-3) and a text prompt, saves the result locally so the
   agent can look at it, and returns the result URL.
 
   Use when: "generate an image", "create an image", "render an image", "make an
@@ -27,7 +27,7 @@ allowed-tools: Bash(clickraft:*), Read
 ## Quick start
 
 ```bash
-clickraft generate create --json --no-wait --model-slug nano-banana-2 \
+clickraft generate create --json --no-wait --model-slug nano-banana-3 \
   --aspect-ratio 1:1 --prompt "<user's prompt in English>"
 clickraft generate wait <jobId> --json --timeout 100 --output ./clickraft-output/
 ```
@@ -71,20 +71,22 @@ Never ask about aspect ratio, resolution, or duration — default and submit. Th
 Static catalog. Pick by intent. Pass the chosen slug as `--model-slug` to
 `clickraft generate create`.
 
-- **`nano-banana-2`**: the default (`isDefault` in `models list`). Use it for ordinary
+- **`nano-banana-3`**: the default, Google's newest image model. Use it for ordinary
   generation, photoreal scenes, a trained identity (`--brand-model`) and characters kept
-  consistent across images. It takes up to 10 asset and 4 character references, and it
-  and `nano-banana-3` are the only ones with extreme ratios (1:4, 1:8, 4:1, 8:1). Default
-  resolution is 1K (134 credits); pass `--resolution 2K` only when the user wants a larger file.
-- **`nano-banana-3`**: Google's newest image model. Pick it when the request needs
-  something only it does: a **transparent background** (PNG with alpha, up to 4K), an
-  **8K** render, a **hard-mask edit** (change only the white area of a mask), **web
-  search** grounding for a real product, place or current event, or a deeper
-  **thinking level** for a complex, many-part prompt. Also when the user names "Nano
-  Banana 3" or "the newest model". It takes up to 14 references (10 object + 4
-  character) and the same ratios as `nano-banana-2`, at 1K, 2K, 4K or 8K. Its options are
-  in "Nano Banana 3 options" below. It is not the default: for an ordinary image,
-  `nano-banana-2` stays the pick.
+  consistent across images. It takes up to 14 references (10 object + 4 character), and
+  it and `nano-banana-2` are the only ones with extreme ratios (1:4, 1:8, 4:1, 8:1).
+  Default resolution is 1K at the `medium` thinking level (about 149 credits); pass
+  `--resolution 2K` only when the user wants a larger file. It also does what no other
+  model here does: a **transparent background** (PNG with alpha, up to 4K), an **8K**
+  render, a **hard-mask edit** (change only the white area of a mask), **web search**
+  grounding for a real product, place or current event, and a **thinking level** for a
+  complex, many-part prompt. Its options are in "Nano Banana 3 options" below. The
+  platform's own default (`isDefault` in `models list`) is moving to it too; until it
+  does, the list may still flag `nano-banana-2`. Use `nano-banana-3` either way.
+- **`nano-banana-2`**: the previous default. It is faster (about 6 s per image against
+  about 25 s) and takes the same references and ratios, up to 4K, but none of the
+  `nano-banana-3` extras. Use it only when the user names it or asks for the quickest
+  result.
 - **`nano-banana-3-upscale`**: enlarges ONE existing image to 2K, 4K or 8K without
   changing it, keeping its aspect ratio. No prompt is needed. Use it as a finishing step
   when the user wants a bigger file, print or "8K" of an image they already have or just
@@ -93,7 +95,7 @@ Static catalog. Pick by intent. Pass the chosen slug as `--model-slug` to
 - **`gpt-image-2.6-sunburst`** with `--quality high`: for precise edits of a supplied
   image, and compositions where a reference must be kept faithful (up to 8
   `--reference-image`). It is cheaper (about 106 credits at 1:1), but for photoreal scenes
-  `nano-banana-2` stays the pick. It takes no `--resolution`: the
+  `nano-banana-3` stays the pick. It takes no `--resolution`: the
   size comes from the ratio (16:9 → 2048×1152).
 - **`nano-banana-pro`** at `--resolution 2K`: for finished commercial product images
   where label and material fidelity matter, or when the user asks for "best",
@@ -109,7 +111,7 @@ Static catalog. Pick by intent. Pass the chosen slug as `--model-slug` to
 When two could apply: transparent background, 8K, a mask, or web search →
 `nano-banana-3`; a bigger copy of an existing image → `nano-banana-3-upscale`; exact
 text with no reference → `gpt-image-2`; editing a supplied image or keeping a reference
-faithful → `gpt-image-2.6-sunburst`; otherwise → `nano-banana-2`. Constraints change, so before
+faithful → `gpt-image-2.6-sunburst`; otherwise → `nano-banana-3`. Constraints change, so before
 setting a ratio, resolution or quality, check `clickraft models list --json` →
 `data.models[].constraints.capabilities`.
 
@@ -145,7 +147,7 @@ create`.
 
 A brand model is a trained identity -- a person's face, body, or style -- saved
 in the user's Clickraft account. It is distinct from `--model-slug`, which
-selects the generation engine (e.g. `nano-banana-2`). Brand models inject a
+selects the generation engine (e.g. `nano-banana-3`). Brand models inject a
 consistent identity into the generated image so the same person appears across
 multiple outputs.
 
@@ -187,7 +189,7 @@ don't need a brand model.
 
 ```bash
 clickraft generate create --json --no-wait \
-  --model-slug nano-banana-2 \
+  --model-slug nano-banana-3 \
   --brand-model 8f3a1b2c-... \
   --prompt "portrait in a coffee shop, warm lighting"
 ```
@@ -224,7 +226,7 @@ When to skip: no product is mentioned in the prompt.
 
 ```bash
 clickraft generate create --json \
-  --model-slug nano-banana-2 \
+  --model-slug nano-banana-3 \
   --product a1b2c3d4-... \
   --prompt "product on a marble countertop, soft studio lighting"
 ```
@@ -258,7 +260,7 @@ How it differs from the other flags:
 
 ```bash
 clickraft generate create --json \
-  --model-slug nano-banana-2 \
+  --model-slug nano-banana-3 \
   --reference-image ./mood-board.png \
   --reference-image "https://example.com/style-ref.jpg" \
   --prompt "fashion editorial, same color palette as references"
@@ -278,7 +280,7 @@ pose suffix only after checking it exists (see "Brand model context").
 
 ```bash
 clickraft generate create --json --no-wait \
-  --model-slug nano-banana-2 \
+  --model-slug nano-banana-3 \
   --brand-model 8f3a1b2c-... \
   --product a1b2c3d4-... \
   --prompt "walking down a city street at golden hour, wearing the product"
@@ -367,7 +369,7 @@ It enlarges an image at most 4× per edge, so the source size decides the highes
 | `4K` | about 0.5 MP | any 1K image |
 | `2K` | about 0.13 MP | almost any image |
 
-A 1K image (the `nano-banana-2` default) goes to 4K at most. When the user wants 8K of
+A 1K image (the `nano-banana-3` default) goes to 4K at most. When the user wants 8K of
 something not yet made, render it at 2K or larger first, then upscale. A source too small
 for the target is refused before the model runs and the credits are refunded: pick the
 next size down and say so in one line.
@@ -393,7 +395,7 @@ expect several waits on the same job.
 
    If not authenticated, instruct the user to run `clickraft login`.
 
-2. A valid **AI model** slug for `--model-slug` (e.g. `nano-banana-2`). This is the
+2. A valid **AI model** slug for `--model-slug` (e.g. `nano-banana-3`). This is the
    generation engine, NOT a brand model — brand models go in `--brand-model`. The
    "Model selection" section covers the defaults; to see every available model:
 
@@ -401,7 +403,7 @@ expect several waits on the same job.
    clickraft models list --json --category image
    ```
 
-   Pick a slug from `data.models[].slug` (`isDefault` marks the default).
+   Pick a slug from `data.models[].slug` (`isDefault` marks the platform default; this skill defaults to `nano-banana-3`).
 
 ## Invocation pattern
 
@@ -498,9 +500,10 @@ On failure the envelope returns `ok: false` and the exit code is non-zero. Top e
 `nano-banana-3` inputs that cannot work (8K with a transparent background, a mask with no
 reference image, a mask that is not a PNG, more references than the model takes) are
 refused before any charge. Fix that one input and submit again. If `nano-banana-3` or its
-upscale is not found, the account's server does not offer it yet: tell the user, and
-don't silently swap in another model for a feature only it has (transparent, mask, 8K,
-web search).
+upscale is not found, the account's server does not offer it yet. For an ordinary image,
+submit the same request on `nano-banana-2` and tell the user you did. For a feature only
+`nano-banana-3` has (transparent, mask, 8K, web search, a thinking level), tell the user
+and don't silently swap in another model.
 
 Full envelope + exit-code + error-code reference: [docs/ENVELOPE.md on GitHub](https://github.com/clickraft/skills/blob/main/docs/ENVELOPE.md).
 

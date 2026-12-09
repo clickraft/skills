@@ -134,8 +134,9 @@ Before every `generate create`, confirm:
 | Main render, real-world subject | `nano-banana-3` | `--resolution 4K --web-search`, `--aspect-ratio`; only as in "Real-world subjects" |
 | 8K master (on request) | `nano-banana-3-upscale` | picked `resultUrl` as the only `--reference-image`, `--resolution 8K`, no prompt |
 
-Do not use `nano-banana-2` for the main render; this skill always uses the top tier. Do
-not use `gpt-image-2` for the 3D logo or tweaks here: they need an input image, so use
+Do not use `nano-banana-2`, or `nano-banana-3` outside the real-world-subject case, for the
+main render: this skill always uses the top tier, even though `nano-banana-3` is the
+default elsewhere. Do not use `gpt-image-2` for the 3D logo or tweaks here: they need an input image, so use
 `gpt-image-2.6-sunburst`. If a slug is rejected or a constraint matters (ratio, reference
 count), check `clickraft models list --json --category image` and read
 `data.models[].constraints.capabilities`.

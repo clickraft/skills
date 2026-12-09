@@ -32,7 +32,7 @@ no logos, no frame borders
 
 Brief: "a woman in her thirties, Mediterranean, linen summer look, realistic."
 
-Style `photoreal-unretouched`, layout `split-screen`, `nano-banana-2`, 2K, 16:9.
+Style `photoreal-unretouched`, layout `split-screen`, `nano-banana-3`, 2K, 16:9.
 
 Slot fills:
 
@@ -72,7 +72,7 @@ no frame borders
 
 <cli>
 ```bash
-clickraft generate create --json --no-wait --model-slug nano-banana-2 --resolution 2K \
+clickraft generate create --json --no-wait --model-slug nano-banana-3 --resolution 2K \
   --aspect-ratio 16:9 \
   --brand-model "${UUID}" \
   --prompt "<prompt above>"
@@ -85,7 +85,7 @@ and a free `generate estimate` with the same flags accepts it.
 </cli>
 <mcp>
 ```
-generate_create({ modelSlug: "nano-banana-2", resolution: "2K", aspectRatio: "16:9",
+generate_create({ modelSlug: "nano-banana-3", resolution: "2K", aspectRatio: "16:9",
   brandModels: [{ id: "<brand model id>" }],
   prompt: "<prompt above>", requestId: "<unique id>" })
 ```

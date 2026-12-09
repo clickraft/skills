@@ -22,7 +22,17 @@ Clickraft MCP server re-syncs `mcp/bundle.json` from this tag and is deployed.
   at the same price, not as a cheap draft model. The 2.6 `complexity` setting is noted as
   not settable from the CLI or MCP.
 - `generate-image`: the photoreal comparison that was made against 2.5 is no longer
-  quoted; `nano-banana-2` stays the pick for photoreal scenes.
+  quoted; `nano-banana-3` is the pick for photoreal scenes.
+- **Nano Banana 3 is the default image model.** `generate-image` and `character-sheet`
+  now default to `nano-banana-3` (examples, quick start and "otherwise" rules included).
+  `generate-image` 1K at the default `medium` thinking level is about 149 credits;
+  `character-sheet` stays at 2K (about 183). `nano-banana-2` is described as the faster
+  previous default, used when the user names it or when `nano-banana-3` is not offered
+  yet: for an ordinary image the skills then fall back to it and say so. Skills that
+  lock a model for a reason are unchanged (`nano-banana-pro` for photoshoots, product
+  video start frames, creator portraits and thumbnail main renders, where
+  `thumbnail-generation` now says plainly that the new default does not apply; GPT Image 2.6 for
+  edits and faithful references; `gpt-image-2` for exact text).
 - All manifests and VERSION bumped to `0.10.0`.
 
 ## [0.9.0] — 2026-12-09
