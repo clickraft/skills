@@ -9,11 +9,11 @@ Thirteen presets that explain the product with short on-image text, icons or dia
 
 ```
 <cli>
---model-slug gpt-image-2.5-sunburst --quality high --aspect-ratio 3:4
+--model-slug gpt-image-2.6-sunburst --quality high --aspect-ratio 3:4
 --reference-image <photo>   or   --product <uuid>[:imageId]
 </cli>
 <mcp>
-modelSlug: "gpt-image-2.5-sunburst", quality: "high", aspectRatio: "3:4"
+modelSlug: "gpt-image-2.6-sunburst", quality: "high", aspectRatio: "3:4"
 referenceImages: ["<photo URL>"]   or   products: [{ id, imageId? }]
 </mcp>
 ```

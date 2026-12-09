@@ -34,7 +34,7 @@ label text.
 
 ```text
 generate_create({
-  modelSlug: "gpt-image-2.5-sunburst", quality: "high", aspectRatio: "3:4",
+  modelSlug: "gpt-image-2.6-sunburst", quality: "high", aspectRatio: "3:4",
   referenceImages: ["<product photo URL>"],
   prompt: "<assembled master prompt>",
   requestId: "<new id>", timeoutSeconds: 60
@@ -52,7 +52,7 @@ widget; do not paste its URL. Reply with one line describing what the image show
 
 | Setting | Field | Value |
 |---|---|---|
-| Model | `modelSlug` | `gpt-image-2.5-sunburst` |
+| Model | `modelSlug` | `gpt-image-2.6-sunburst` |
 | Quality | `quality` | `high` |
 | Format | `aspectRatio` | `3:4` (portrait) unless the user overrides it |
 | Product | `referenceImages` or `products` | the user's product photo, exactly one source |
@@ -296,7 +296,7 @@ Image jobs on this model often take longer than one call holds, so submit and th
 
 ```text
 generate_create({
-  modelSlug: "gpt-image-2.5-sunburst", quality: "high", aspectRatio: "3:4",
+  modelSlug: "gpt-image-2.6-sunburst", quality: "high", aspectRatio: "3:4",
   products: [{ id: "<product id>" }], prompt: "<assembled prompt>",
   requestId: "<new id>", timeoutSeconds: 60
 })
@@ -346,6 +346,6 @@ Errors arrive in the tool's error text as `Error [CODE] (HTTP n)`.
 | `INSUFFICIENT_CREDITS` | Tell the user they are out of credits and give the pricing link from the error. Do not retry, do not downgrade. |
 | A wait returns the job still running | Not an error: the job keeps running. Call `generate_wait` on the same jobId again; never re-create the job. |
 | `RATE_LIMITED` | Wait a moment and retry once with the same `requestId`. |
-| `MODEL_NOT_FOUND` | Call `models_list({ category: "image" })`. If `gpt-image-2.5-sunburst` is gone, use `gpt-image-2.5-flare` with the same fields (the only allowed swap). If neither exists, report it. |
+| `MODEL_NOT_FOUND` | Call `models_list({ category: "image" })`. If `gpt-image-2.6-sunburst` is gone, use `gpt-image-2.6-flare` with the same fields (the only allowed swap). If neither exists, report it. |
 | `GEN_CONTENT_REFUSAL` | Tell the user the image was refused and ask them to try another photo or preset. |
-| `INPUT_INVALID_FORMAT` on `aspectRatio` or `quality` | The model's options changed: read them from `models_list({ slug: "gpt-image-2.5-sunburst" })` and use the closest value. |
+| `INPUT_INVALID_FORMAT` on `aspectRatio` or `quality` | The model's options changed: read them from `models_list({ slug: "gpt-image-2.6-sunburst" })` and use the closest value. |

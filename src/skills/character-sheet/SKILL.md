@@ -185,7 +185,7 @@ resolutions).
   (up to 4K). To enlarge a finished sheet without re-rendering it, use
   `nano-banana-3-upscale` (one image, 2K/4K/8K, no prompt). It enlarges at most 4× per
   edge: 8K needs a 2K or larger sheet; a 1K sheet goes to 4K at most.
-- **`gpt-image-2.5-sunburst`** — alternative when a supplied photo must be followed very
+- **`gpt-image-2.6-sunburst`** — alternative when a supplied photo must be followed very
   closely (strong subject preservation, up to 8 refs). <cli>`--quality high`</cli><mcp>`quality: "high"`</mcp>; no
   <cli>`--resolution`</cli><mcp>`resolution`</mcp> (size follows the ratio).
 
@@ -197,7 +197,7 @@ separate negative-prompt field, so the exclusion tail stays inline in the prompt
 | Source | <cli>Flag</cli><mcp>Field</mcp> | Notes |
 |---|---|---|
 | Trained brand model | <cli>`--brand-model <uuid>` (default) or `<uuid>:<pose>`</cli><mcp>`brandModels: [{ id }]` (default) or `[{ id, imageType: "<pose>" }]`</mcp> | Pose names: `front`, `3/4-right`, `right`, `left`, `3/4-left`, `back`, `face-closeup`, `hands`, `approved`. One <cli>flag</cli><mcp>entry</mcp> per identity; up to 3 **different** brand models per call. |
-| A photo | <cli>`--reference-image <url\|path>`</cli><mcp>`referenceImages: [url]`</mcp> | <cli>Repeatable, up</cli><mcp>Up</mcp> to 14; the model's cap applies (`nano-banana-2` and `nano-banana-3`: 4 character + 10 object references; `gpt-image-2.5-sunburst`: 8). <cli>Local paths auto-upload.</cli><mcp>URLs only: the user's own files go through `upload_widget` first (see below).</mcp> |
+| A photo | <cli>`--reference-image <url\|path>`</cli><mcp>`referenceImages: [url]`</mcp> | <cli>Repeatable, up</cli><mcp>Up</mcp> to 14; the model's cap applies (`nano-banana-2` and `nano-banana-3`: 4 character + 10 object references; `gpt-image-2.6-sunburst`: 8). <cli>Local paths auto-upload.</cli><mcp>URLs only: the user's own files go through `upload_widget` first (see below).</mcp> |
 | A previous sheet | <cli>`--reference-image <resultUrl>`</cli><mcp>`referenceImages: [<resultUrl>]`</mcp> | For revisions: keeps the character, change one thing. |
 | Text only | none | Original character built entirely from the slots. |
 

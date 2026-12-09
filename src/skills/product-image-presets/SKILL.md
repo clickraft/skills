@@ -42,7 +42,7 @@ label text.
 <cli>
 ```bash
 # product photo given as a file or URL
-clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
   --quality high --aspect-ratio 3:4 --reference-image ./bottle.jpg \
   --prompt "<assembled master prompt>"
 clickraft generate wait <jobId> --json --timeout 90 --output ./clickraft-output/
@@ -57,7 +57,7 @@ Open `data.savedPath` (Read) and look at it before replying. Deliver the saved p
 <mcp>
 ```text
 generate_create({
-  modelSlug: "gpt-image-2.5-sunburst", quality: "high", aspectRatio: "3:4",
+  modelSlug: "gpt-image-2.6-sunburst", quality: "high", aspectRatio: "3:4",
   referenceImages: ["<product photo URL>"],
   prompt: "<assembled master prompt>",
   requestId: "<new id>", timeoutSeconds: 60
@@ -76,7 +76,7 @@ widget; do not paste its URL. Reply with one line describing what the image show
 
 | Setting | <cli>Flag</cli><mcp>Field</mcp> | Value |
 |---|---|---|
-| Model | <cli>`--model-slug`</cli><mcp>`modelSlug`</mcp> | `gpt-image-2.5-sunburst` |
+| Model | <cli>`--model-slug`</cli><mcp>`modelSlug`</mcp> | `gpt-image-2.6-sunburst` |
 | Quality | <cli>`--quality`</cli><mcp>`quality`</mcp> | `high` |
 | Format | <cli>`--aspect-ratio`</cli><mcp>`aspectRatio`</mcp> | `3:4` (portrait) unless the user overrides it |
 | Product | <cli>`--reference-image` or `--product`</cli><mcp>`referenceImages` or `products`</mcp> | the user's product photo, exactly one source |
@@ -362,7 +362,7 @@ Image jobs on this model can take longer than one Bash call allows, so always su
 
 ```bash
 clickraft generate create --json --no-wait \
-  --model-slug gpt-image-2.5-sunburst --quality high --aspect-ratio 3:4 \
+  --model-slug gpt-image-2.6-sunburst --quality high --aspect-ratio 3:4 \
   --product <uuid> --prompt "<assembled prompt>"
 clickraft generate wait <jobId> --json --timeout 90 --output ./clickraft-output/
 ```
@@ -375,7 +375,7 @@ Image jobs on this model often take longer than one call holds, so submit and th
 
 ```text
 generate_create({
-  modelSlug: "gpt-image-2.5-sunburst", quality: "high", aspectRatio: "3:4",
+  modelSlug: "gpt-image-2.6-sunburst", quality: "high", aspectRatio: "3:4",
   products: [{ id: "<product id>" }], prompt: "<assembled prompt>",
   requestId: "<new id>", timeoutSeconds: 60
 })
@@ -434,7 +434,7 @@ the estimate and quote `<cli>data.</cli>creditCost`. Prices can change; the esti
 | `E_INSUFFICIENT_CREDITS` | Tell the user they are out of credits and point to billing. Do not retry, do not downgrade. |
 | `E_TIMEOUT` (exit 6) | Not a failure: the job keeps running. Run `generate wait <same jobId>` again; never re-create the job. |
 | `E_RATE_LIMITED` | Wait `error.retry_after_ms` (default 1000) and retry once. |
-| `E_MODEL_NOT_FOUND` | Run `clickraft models list --json --category image`. If `gpt-image-2.5-sunburst` is gone, use `gpt-image-2.5-flare` with the same flags (the only allowed swap). If neither exists, report it. |
+| `E_MODEL_NOT_FOUND` | Run `clickraft models list --json --category image`. If `gpt-image-2.6-sunburst` is gone, use `gpt-image-2.6-flare` with the same flags (the only allowed swap). If neither exists, report it. |
 | `E_GEN_CONTENT_REFUSAL` | Tell the user the image was refused and ask them to try another photo or preset. |
 | `E_INPUT_*` on `--aspect-ratio` or `--quality` | The model's options changed: read them from `clickraft models list --json` (`constraints.capabilities.aspectRatio`, `constraints.features.quality`) and use the closest value. |
 
@@ -453,7 +453,7 @@ Errors arrive in the tool's error text as `Error [CODE] (HTTP n)`.
 | `INSUFFICIENT_CREDITS` | Tell the user they are out of credits and give the pricing link from the error. Do not retry, do not downgrade. |
 | A wait returns the job still running | Not an error: the job keeps running. Call `generate_wait` on the same jobId again; never re-create the job. |
 | `RATE_LIMITED` | Wait a moment and retry once with the same `requestId`. |
-| `MODEL_NOT_FOUND` | Call `models_list({ category: "image" })`. If `gpt-image-2.5-sunburst` is gone, use `gpt-image-2.5-flare` with the same fields (the only allowed swap). If neither exists, report it. |
+| `MODEL_NOT_FOUND` | Call `models_list({ category: "image" })`. If `gpt-image-2.6-sunburst` is gone, use `gpt-image-2.6-flare` with the same fields (the only allowed swap). If neither exists, report it. |
 | `GEN_CONTENT_REFUSAL` | Tell the user the image was refused and ask them to try another photo or preset. |
-| `INPUT_INVALID_FORMAT` on `aspectRatio` or `quality` | The model's options changed: read them from `models_list({ slug: "gpt-image-2.5-sunburst" })` and use the closest value. |
+| `INPUT_INVALID_FORMAT` on `aspectRatio` or `quality` | The model's options changed: read them from `models_list({ slug: "gpt-image-2.6-sunburst" })` and use the closest value. |
 </mcp>

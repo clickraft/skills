@@ -110,7 +110,7 @@ for base64. The example thumbnail is the exception: it is never uploaded (pipeli
    with the logo's URL from `upload_widget`:
 
    ```
-   generate_create({ modelSlug: "gpt-image-2.5-sunburst", quality: "high",
+   generate_create({ modelSlug: "gpt-image-2.6-sunburst", quality: "high",
      aspectRatio: "1:1", referenceImages: ["<logo URL>"], prompt: "<3D logo prompt>",
      requestId: "<new unique id>" })
    ```
@@ -129,7 +129,7 @@ Before every `generate_create` or `generate_batch`, confirm:
 
 - [ ] Main render: `nano-banana-pro`, `resolution: "4K"` (a real-world subject with no
       photo: `nano-banana-3`, `resolution: "4K"`, `webSearch: true`). Tweak:
-      `gpt-image-2.5-sunburst`. 3D logo: `gpt-image-2.5-sunburst`.
+      `gpt-image-2.6-sunburst`. 3D logo: `gpt-image-2.6-sunburst`.
 - [ ] Block 1 (or its split or graphic replacement) opens the prompt; block 11 closes it.
 - [ ] A person in frame has the lighting block and, with a face photo or trained identity,
       an identity lock.
@@ -143,15 +143,15 @@ Before every `generate_create` or `generate_batch`, confirm:
 | Task | Model | Settings |
 |---|---|---|
 | Main render | `nano-banana-pro` | `resolution: "4K"` always (its default is 1K), `aspectRatio` |
-| Surgical tweak | `gpt-image-2.5-sunburst` | `quality: "high"`, `aspectRatio` same as the source, source `resultUrl` as the only `referenceImages` entry |
+| Surgical tweak | `gpt-image-2.6-sunburst` | `quality: "high"`, `aspectRatio` same as the source, source `resultUrl` as the only `referenceImages` entry |
 | Tweak fallback | `flux-kontext-pro` | one reference only; no 4:5 or 5:4 |
-| 3D logo | `gpt-image-2.5-sunburst` | `quality: "high"`, `aspectRatio: "1:1"`, flat logo URL as the only `referenceImages` entry |
+| 3D logo | `gpt-image-2.6-sunburst` | `quality: "high"`, `aspectRatio: "1:1"`, flat logo URL as the only `referenceImages` entry |
 | Main render, real-world subject | `nano-banana-3` | `resolution: "4K"`, `webSearch: true`, `aspectRatio`; only as in "Real-world subjects" |
 | 8K master (on request) | `nano-banana-3-upscale` | picked `resultUrl` as the only `referenceImages` entry, `resolution: "8K"`, no prompt |
 
 Do not use `nano-banana-2` for the main render; this skill always uses the top tier. Do
 not use `gpt-image-2` for the 3D logo or tweaks here: they need an input image, so use
-`gpt-image-2.5-sunburst`. If a slug is rejected or a constraint matters (ratio, reference
+`gpt-image-2.6-sunburst`. If a slug is rejected or a constraint matters (ratio, reference
 count), call `models_list({ category: "image" })`, or `models_list({ slug: "<slug>" })`
 for one model's full constraints.
 
@@ -263,7 +263,7 @@ the rim light to magenta": use the matching tweak prompt from
 [references/prompt-blocks.md](references/prompt-blocks.md) on the picked image.
 
 ```
-generate_create({ modelSlug: "gpt-image-2.5-sunburst", quality: "high",
+generate_create({ modelSlug: "gpt-image-2.6-sunburst", quality: "high",
   aspectRatio: "16:9", referenceImages: ["<picked resultUrl>"],
   prompt: "<tweak prompt>", requestId: "<new unique id>" })
 ```
@@ -303,7 +303,7 @@ ask, inform. Call `generate_estimate` with the same fields as one variant, read
 "4 thumbnails, about 1,920 credits". Also give the worst case with the up to 2 re-renders
 per variant the post-render check allows: one 4K variant can reach 3 x 480 = 1,440
 credits, so 4 variants up to 5,760. At the time of writing a 4K `nano-banana-pro` image is
-480 credits and a `gpt-image-2.5-sunburst` tweak at high quality is under 110. A
+480 credits and a `gpt-image-2.6-sunburst` tweak at high quality is under 110. A
 `nano-banana-3` render with web search and an 8K upscale have prices of their own: take
 them from the estimate, never from these numbers. If
 `affordable` is false, report `blockedReason` and stop. Never drop to 2K or a

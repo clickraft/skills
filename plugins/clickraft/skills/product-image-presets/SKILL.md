@@ -35,7 +35,7 @@ label text.
 
 ```bash
 # product photo given as a file or URL
-clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
   --quality high --aspect-ratio 3:4 --reference-image ./bottle.jpg \
   --prompt "<assembled master prompt>"
 clickraft generate wait <jobId> --json --timeout 90 --output ./clickraft-output/
@@ -51,7 +51,7 @@ Open `data.savedPath` (Read) and look at it before replying. Deliver the saved p
 
 | Setting | Flag | Value |
 |---|---|---|
-| Model | `--model-slug` | `gpt-image-2.5-sunburst` |
+| Model | `--model-slug` | `gpt-image-2.6-sunburst` |
 | Quality | `--quality` | `high` |
 | Format | `--aspect-ratio` | `3:4` (portrait) unless the user overrides it |
 | Product | `--reference-image` or `--product` | the user's product photo, exactly one source |
@@ -285,7 +285,7 @@ Image jobs on this model can take longer than one Bash call allows, so always su
 
 ```bash
 clickraft generate create --json --no-wait \
-  --model-slug gpt-image-2.5-sunburst --quality high --aspect-ratio 3:4 \
+  --model-slug gpt-image-2.6-sunburst --quality high --aspect-ratio 3:4 \
   --product <uuid> --prompt "<assembled prompt>"
 clickraft generate wait <jobId> --json --timeout 90 --output ./clickraft-output/
 ```
@@ -328,7 +328,7 @@ the estimate and quote `data.creditCost`. Prices can change; the estimate is the
 | `E_INSUFFICIENT_CREDITS` | Tell the user they are out of credits and point to billing. Do not retry, do not downgrade. |
 | `E_TIMEOUT` (exit 6) | Not a failure: the job keeps running. Run `generate wait <same jobId>` again; never re-create the job. |
 | `E_RATE_LIMITED` | Wait `error.retry_after_ms` (default 1000) and retry once. |
-| `E_MODEL_NOT_FOUND` | Run `clickraft models list --json --category image`. If `gpt-image-2.5-sunburst` is gone, use `gpt-image-2.5-flare` with the same flags (the only allowed swap). If neither exists, report it. |
+| `E_MODEL_NOT_FOUND` | Run `clickraft models list --json --category image`. If `gpt-image-2.6-sunburst` is gone, use `gpt-image-2.6-flare` with the same flags (the only allowed swap). If neither exists, report it. |
 | `E_GEN_CONTENT_REFUSAL` | Tell the user the image was refused and ask them to try another photo or preset. |
 | `E_INPUT_*` on `--aspect-ratio` or `--quality` | The model's options changed: read them from `clickraft models list --json` (`constraints.capabilities.aspectRatio`, `constraints.features.quality`) and use the closest value. |
 

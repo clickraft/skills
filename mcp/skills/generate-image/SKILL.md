@@ -88,10 +88,10 @@ Static catalog. Pick by intent. Pass the chosen slug as `modelSlug` to
   when the user wants a bigger file, print or "8K" of an image they already have or just
   made. It enlarges at most 4× per edge, so 8K needs a 2K or larger source. See
   "Upscale an image".
-- **`gpt-image-2.5-sunburst`** with `quality: "high"`: for precise edits of a supplied
+- **`gpt-image-2.6-sunburst`** with `quality: "high"`: for precise edits of a supplied
   image, and compositions where a reference must be kept faithful (up to 8
-  `referenceImages`). It is cheaper (about 106 credits), but in a side-by-side test its
-  photoreal scenes looked flatter than `nano-banana-2`. It takes no `resolution`: the
+  `referenceImages`). It is cheaper (about 106 credits at 1:1), but for photoreal scenes
+  `nano-banana-2` stays the pick. It takes no `resolution`: the
   size comes from the ratio (16:9 → 2048×1152).
 - **`nano-banana-pro`** at `resolution: "2K"`: for finished commercial product images
   where label and material fidelity matter, or when the user asks for "best",
@@ -99,13 +99,15 @@ Static catalog. Pick by intent. Pass the chosen slug as `modelSlug` to
   For a full product set, use the `product-photoshoot` skill, which locks this model.
 - **`gpt-image-2`**: when the image must carry exact text (headlines, posters, labels,
   quoted strings) and there is no reference image. When a reference must be kept
-  faithful, use `gpt-image-2.5-sunburst` instead.
-- **`gpt-image-2.5-flare`**: fast drafts and quick iteration.
+  faithful, use `gpt-image-2.6-sunburst` instead.
+- **`gpt-image-2.6-flare`**: the fast GPT Image 2.6 variant (about 12 s per image against
+  about 35 s for Sunburst), for quick iteration. It costs the same as Sunburst at every
+  quality, so it saves time, not credits.
 
 When two could apply: transparent background, 8K, a mask, or web search →
 `nano-banana-3`; a bigger copy of an existing image → `nano-banana-3-upscale`; exact
 text with no reference → `gpt-image-2`; editing a supplied image or keeping a reference
-faithful → `gpt-image-2.5-sunburst`; otherwise → `nano-banana-2`. Constraints change, so before
+faithful → `gpt-image-2.6-sunburst`; otherwise → `nano-banana-2`. Constraints change, so before
 setting a ratio, resolution or quality, check that model's constraints with
 `models_list({ slug })`.
 
@@ -221,7 +223,7 @@ that is not a trained brand model or a catalog product -- mood boards, style
 references, composition guides, or user-uploaded photos.
 
 Field: `referenceImages: [url, …]`, up to 14 per call; each model has its own cap
-(`nano-banana-3`: 14, `gpt-image-2.5-sunburst`: 8), checked before any charge. Only
+(`nano-banana-3`: 14, `gpt-image-2.6-sunburst`: 8), checked before any charge. Only
 http(s) URLs work: publicly accessible links, earlier result URLs, or uploaded files.
 
 For a file the user attached or has on their device, call
@@ -338,7 +340,7 @@ generate_create({ modelSlug: "nano-banana-3",
 `maskImage` must be an http(s) URL, and it needs a `referenceImages` entry to edit.
 
 No mask, but the user wants a small change? Use a normal edit instead (the image as a
-reference, `gpt-image-2.5-sunburst`). Ask for a mask only when the rest of the image must
+reference, `gpt-image-2.6-sunburst`). Ask for a mask only when the rest of the image must
 stay untouched pixel for pixel.
 
 ### Upscale an image
@@ -403,7 +405,7 @@ same `jobId` and never re-create the job.
 |---|---|
 | `aspectRatio` | Always set from "Intent to aspect ratio" (default `1:1`); a mask edit uses the edited image's ratio, and the upscale takes none |
 | `resolution` (`1K`, `2K`, `4K`, `8K`) | nano-banana models only (`8K` on `nano-banana-3` and its upscale); omit for gpt-image models (size comes from the ratio) |
-| `quality` | gpt-image models: `high` for `gpt-image-2.5-sunburst` (its default); `low`/`medium` for drafts |
+| `quality` | gpt-image models: `high` for `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare` (their default). Their tiers are `low`, `medium`, `high`, `xhigh`, `max`. For a throwaway draft only `low` saves much (about half of `high`); `medium` saves under a fifth, so it is rarely worth it. `xhigh` and `max` cost about 2× and 4× `high`: see "Cost handling". The models list also shows a `complexity` setting for GPT Image 2.6; `generate_create` cannot set it, so leave it at its default |
 | `brandModels: [{ id, imageType? }]` | Brand model identity; up to 3. Only the `id` by default. See "Brand model context" |
 | `products: [{ id, imageId? }]` | Product catalog item. See "Product context" |
 | `referenceImages: [url, …]` | Arbitrary reference; up to 14 (the model's own cap may be lower). URLs only. See "Reference image context" |
@@ -438,7 +440,7 @@ Surface cost ONLY when:
    `quality` `xhigh`/`max` → call `generate_estimate` first and say "this will use N
    credits" before submitting. Prices of `nano-banana-3` depend on the resolution, the
    thinking level and web search together, so always read them from the estimate. Don't ask, just inform. `quality: "high"` on
-   `gpt-image-2.5-sunburst` is its normal default and needs no estimate.
+   `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` is their normal default and needs no estimate.
 3. **Insufficient balance.** On `INSUFFICIENT_CREDITS`, tell the user the
    exact gap and give the pricing link from the error.
 

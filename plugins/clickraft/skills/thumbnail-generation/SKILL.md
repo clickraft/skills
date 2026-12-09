@@ -97,7 +97,7 @@ many variants. Defaults are in [references/prompt-blocks.md](references/prompt-b
 4. **3D logo (only if the user wants their logo in 3D).** Submit the 3D logo prompt now:
 
    ```bash
-   clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+   clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
      --quality high --aspect-ratio 1:1 --reference-image ./logo.png --prompt "<3D logo prompt>"
    ```
 
@@ -115,7 +115,7 @@ Before every `generate create`, confirm:
 
 - [ ] Main render: `nano-banana-pro`, `--resolution 4K` (a real-world subject with no
       photo: `nano-banana-3`, `--resolution 4K --web-search`). Tweak:
-      `gpt-image-2.5-sunburst`. 3D logo: `gpt-image-2.5-sunburst`.
+      `gpt-image-2.6-sunburst`. 3D logo: `gpt-image-2.6-sunburst`.
 - [ ] Block 1 (or its split or graphic replacement) opens the prompt; block 11 closes it.
 - [ ] A person in frame has the lighting block and, with a face photo or trained identity,
       an identity lock.
@@ -128,15 +128,15 @@ Before every `generate create`, confirm:
 | Task | Model | Flags |
 |---|---|---|
 | Main render | `nano-banana-pro` | `--resolution 4K` always (its default is 1K), `--aspect-ratio` |
-| Surgical tweak | `gpt-image-2.5-sunburst` | `--quality high`, `--aspect-ratio` same as the source, source `resultUrl` as `--reference-image` |
+| Surgical tweak | `gpt-image-2.6-sunburst` | `--quality high`, `--aspect-ratio` same as the source, source `resultUrl` as `--reference-image` |
 | Tweak fallback | `flux-kontext-pro` | one reference only; no 4:5 or 5:4 |
-| 3D logo | `gpt-image-2.5-sunburst` | `--quality high --aspect-ratio 1:1`, flat logo as `--reference-image` |
+| 3D logo | `gpt-image-2.6-sunburst` | `--quality high --aspect-ratio 1:1`, flat logo as `--reference-image` |
 | Main render, real-world subject | `nano-banana-3` | `--resolution 4K --web-search`, `--aspect-ratio`; only as in "Real-world subjects" |
 | 8K master (on request) | `nano-banana-3-upscale` | picked `resultUrl` as the only `--reference-image`, `--resolution 8K`, no prompt |
 
 Do not use `nano-banana-2` for the main render; this skill always uses the top tier. Do
 not use `gpt-image-2` for the 3D logo or tweaks here: they need an input image, so use
-`gpt-image-2.5-sunburst`. If a slug is rejected or a constraint matters (ratio, reference
+`gpt-image-2.6-sunburst`. If a slug is rejected or a constraint matters (ratio, reference
 count), check `clickraft models list --json --category image` and read
 `data.models[].constraints.capabilities`.
 
@@ -237,7 +237,7 @@ the rim light to magenta": use the matching tweak prompt from
 [references/prompt-blocks.md](references/prompt-blocks.md) on the picked image.
 
 ```bash
-clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
   --quality high --aspect-ratio 16:9 --reference-image "<picked resultUrl>" \
   --prompt "<tweak prompt>"
 ```
@@ -274,7 +274,7 @@ ask, inform. Run `clickraft generate estimate` with the same flags as one varian
 "4 thumbnails, about 1,920 credits". Also give the worst case with the up to 2 re-renders
 per variant the post-render check allows: one 4K variant can reach 3 x 480 = 1,440
 credits, so 4 variants up to 5,760. At the time of writing a 4K `nano-banana-pro` image is
-480 credits and a `gpt-image-2.5-sunburst` tweak at high quality is under 110. A
+480 credits and a `gpt-image-2.6-sunburst` tweak at high quality is under 110. A
 `nano-banana-3` render with web search and an 8K upscale have prices of their own: take
 them from the estimate, never from these numbers. If
 `data.affordable` is false, report `data.blockedReason` and stop. Never drop to 2K or a

@@ -7,7 +7,7 @@ Seven presets designed for feeds, Reels and carousels:
 Settings for all of them (see SKILL.md "Locked settings"):
 
 ```
-modelSlug: "gpt-image-2.5-sunburst", quality: "high", aspectRatio: "3:4"
+modelSlug: "gpt-image-2.6-sunburst", quality: "high", aspectRatio: "3:4"
 referenceImages: ["<photo URL>"]   or   products: [{ id, imageId? }]
 ```
 

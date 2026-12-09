@@ -50,9 +50,9 @@ planned, priced and approved on its own (see "Series of parts").
 ```text
 generate_create({ modelSlug: 'nano-banana-pro', resolution: '2K', aspectRatio: '3:4',
   prompt: '<creator portrait>' })                                        # if no creator image
-generate_create({ modelSlug: 'gpt-image-2.5-sunburst', quality: 'high', aspectRatio: '21:9',
+generate_create({ modelSlug: 'gpt-image-2.6-sunburst', quality: 'high', aspectRatio: '21:9',
   referenceImages: ['<product>', '<creator>'], prompt: '<board prompt>' })      # raw board
-generate_create({ modelSlug: 'gpt-image-2.5-sunburst', quality: 'high', aspectRatio: '21:9',
+generate_create({ modelSlug: 'gpt-image-2.6-sunburst', quality: 'high', aspectRatio: '21:9',
   referenceImages: ['<raw board resultUrl>'], prompt: '<cleanup prompt>' })     # cleaned board
 generate_estimate({ modelSlug: 'seedance-2.5-r2v', task: 'reference', aspectRatio: '9:16',
   resolution: '720p', durationSeconds: 12,
@@ -141,7 +141,7 @@ Locked. Do not substitute; if a model is missing, stop and say so.
 | Stage | Model | Settings |
 |---|---|---|
 | Generated creator portrait | `nano-banana-pro` | `resolution: '2K', aspectRatio: '3:4'` (+ `brandModels` when used) |
-| Board and cleanup | `gpt-image-2.5-sunburst` | `quality: 'high', aspectRatio: '21:9'` (no `resolution`), up to 8 `referenceImages` |
+| Board and cleanup | `gpt-image-2.6-sunburst` | `quality: 'high', aspectRatio: '21:9'` (no `resolution`), up to 8 `referenceImages` |
 | Clip (default) | `seedance-2.5-r2v` | `task: 'reference', aspectRatio: '9:16', resolution: '720p', durationSeconds: <4-15>`; `referenceImages` in order cleaned board, creator, product |
 | Clip (one-take variant) | `seedance-2.5-i2v` | `startFrame: '<cleaned 9:16 opening frame>', aspectRatio: '9:16', resolution: '720p', durationSeconds: <4-15>` |
 

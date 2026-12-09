@@ -14,12 +14,12 @@ variant at the end of this file instead of a strip.
 <cli>
 ```bash
 # raw board
-clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
   --quality high --aspect-ratio 21:9 \
   --reference-image <product> --reference-image <creator> [--reference-image <prev cleaned board>] \
   --prompt "<board prompt>"
 # cleanup edit of that board
-clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
   --quality high --aspect-ratio 21:9 --reference-image <raw board resultUrl> \
   --prompt "<cleanup prompt>"
 ```
@@ -29,11 +29,11 @@ Wait for each with `generate wait <jobId> --json --timeout 100 --output ./clickr
 <mcp>
 ```text
 # raw board
-generate_create({ modelSlug: 'gpt-image-2.5-sunburst', quality: 'high', aspectRatio: '21:9',
+generate_create({ modelSlug: 'gpt-image-2.6-sunburst', quality: 'high', aspectRatio: '21:9',
   referenceImages: ['<product>', '<creator>', '<prev cleaned board, if any>'],
   prompt: '<board prompt>', requestId: '<unique id>', wait: false })
 # cleanup edit of that board
-generate_create({ modelSlug: 'gpt-image-2.5-sunburst', quality: 'high', aspectRatio: '21:9',
+generate_create({ modelSlug: 'gpt-image-2.6-sunburst', quality: 'high', aspectRatio: '21:9',
   referenceImages: ['<raw board resultUrl>'], prompt: '<cleanup prompt>',
   requestId: '<unique id>', wait: false })
 ```

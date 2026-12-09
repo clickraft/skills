@@ -13,12 +13,12 @@ variant at the end of this file instead of a strip.
 
 ```bash
 # raw board
-clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
   --quality high --aspect-ratio 21:9 \
   --reference-image <product> --reference-image <creator> [--reference-image <prev cleaned board>] \
   --prompt "<board prompt>"
 # cleanup edit of that board
-clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
   --quality high --aspect-ratio 21:9 --reference-image <raw board resultUrl> \
   --prompt "<cleanup prompt>"
 ```

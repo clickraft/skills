@@ -144,7 +144,7 @@ for base64. The example thumbnail is the exception: it is never uploaded (pipeli
 4. **3D logo (only if the user wants their logo in 3D).** Submit the 3D logo prompt now:
 
    ```bash
-   clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+   clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
      --quality high --aspect-ratio 1:1 --reference-image ./logo.png --prompt "<3D logo prompt>"
    ```
 
@@ -162,7 +162,7 @@ for base64. The example thumbnail is the exception: it is never uploaded (pipeli
    with the logo's URL from `upload_widget`:
 
    ```
-   generate_create({ modelSlug: "gpt-image-2.5-sunburst", quality: "high",
+   generate_create({ modelSlug: "gpt-image-2.6-sunburst", quality: "high",
      aspectRatio: "1:1", referenceImages: ["<logo URL>"], prompt: "<3D logo prompt>",
      requestId: "<new unique id>" })
    ```
@@ -183,14 +183,14 @@ Before every `generate create`, confirm:
 
 - [ ] Main render: `nano-banana-pro`, `--resolution 4K` (a real-world subject with no
       photo: `nano-banana-3`, `--resolution 4K --web-search`). Tweak:
-      `gpt-image-2.5-sunburst`. 3D logo: `gpt-image-2.5-sunburst`.
+      `gpt-image-2.6-sunburst`. 3D logo: `gpt-image-2.6-sunburst`.
 </cli>
 <mcp>
 Before every `generate_create` or `generate_batch`, confirm:
 
 - [ ] Main render: `nano-banana-pro`, `resolution: "4K"` (a real-world subject with no
       photo: `nano-banana-3`, `resolution: "4K"`, `webSearch: true`). Tweak:
-      `gpt-image-2.5-sunburst`. 3D logo: `gpt-image-2.5-sunburst`.
+      `gpt-image-2.6-sunburst`. 3D logo: `gpt-image-2.6-sunburst`.
 </mcp>
 - [ ] Block 1 (or its split or graphic replacement) opens the prompt; block 11 closes it.
 - [ ] A person in frame has the lighting block and, with a face photo or trained identity,
@@ -207,15 +207,15 @@ Before every `generate_create` or `generate_batch`, confirm:
 | Task | Model | <cli>Flags</cli><mcp>Settings</mcp> |
 |---|---|---|
 | Main render | `nano-banana-pro` | <cli>`--resolution 4K` always (its default is 1K), `--aspect-ratio`</cli><mcp>`resolution: "4K"` always (its default is 1K), `aspectRatio`</mcp> |
-| Surgical tweak | `gpt-image-2.5-sunburst` | <cli>`--quality high`, `--aspect-ratio` same as the source, source `resultUrl` as `--reference-image`</cli><mcp>`quality: "high"`, `aspectRatio` same as the source, source `resultUrl` as the only `referenceImages` entry</mcp> |
+| Surgical tweak | `gpt-image-2.6-sunburst` | <cli>`--quality high`, `--aspect-ratio` same as the source, source `resultUrl` as `--reference-image`</cli><mcp>`quality: "high"`, `aspectRatio` same as the source, source `resultUrl` as the only `referenceImages` entry</mcp> |
 | Tweak fallback | `flux-kontext-pro` | one reference only; no 4:5 or 5:4 |
-| 3D logo | `gpt-image-2.5-sunburst` | <cli>`--quality high --aspect-ratio 1:1`, flat logo as `--reference-image`</cli><mcp>`quality: "high"`, `aspectRatio: "1:1"`, flat logo URL as the only `referenceImages` entry</mcp> |
+| 3D logo | `gpt-image-2.6-sunburst` | <cli>`--quality high --aspect-ratio 1:1`, flat logo as `--reference-image`</cli><mcp>`quality: "high"`, `aspectRatio: "1:1"`, flat logo URL as the only `referenceImages` entry</mcp> |
 | Main render, real-world subject | `nano-banana-3` | <cli>`--resolution 4K --web-search`, `--aspect-ratio`</cli><mcp>`resolution: "4K"`, `webSearch: true`, `aspectRatio`</mcp>; only as in "Real-world subjects" |
 | 8K master (on request) | `nano-banana-3-upscale` | <cli>picked `resultUrl` as the only `--reference-image`, `--resolution 8K`, no prompt</cli><mcp>picked `resultUrl` as the only `referenceImages` entry, `resolution: "8K"`, no prompt</mcp> |
 
 Do not use `nano-banana-2` for the main render; this skill always uses the top tier. Do
 not use `gpt-image-2` for the 3D logo or tweaks here: they need an input image, so use
-`gpt-image-2.5-sunburst`. If a slug is rejected or a constraint matters (ratio, reference
+`gpt-image-2.6-sunburst`. If a slug is rejected or a constraint matters (ratio, reference
 <cli>
 count), check `clickraft models list --json --category image` and read
 `data.models[].constraints.capabilities`.
@@ -393,14 +393,14 @@ the rim light to magenta": use the matching tweak prompt from
 
 <cli>
 ```bash
-clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
   --quality high --aspect-ratio 16:9 --reference-image "<picked resultUrl>" \
   --prompt "<tweak prompt>"
 ```
 </cli>
 <mcp>
 ```
-generate_create({ modelSlug: "gpt-image-2.5-sunburst", quality: "high",
+generate_create({ modelSlug: "gpt-image-2.6-sunburst", quality: "high",
   aspectRatio: "16:9", referenceImages: ["<picked resultUrl>"],
   prompt: "<tweak prompt>", requestId: "<new unique id>" })
 ```
@@ -453,7 +453,7 @@ ask, inform. Call `generate_estimate` with the same fields as one variant, read
 "4 thumbnails, about 1,920 credits". Also give the worst case with the up to 2 re-renders
 per variant the post-render check allows: one 4K variant can reach 3 x 480 = 1,440
 credits, so 4 variants up to 5,760. At the time of writing a 4K `nano-banana-pro` image is
-480 credits and a `gpt-image-2.5-sunburst` tweak at high quality is under 110. A
+480 credits and a `gpt-image-2.6-sunburst` tweak at high quality is under 110. A
 `nano-banana-3` render with web search and an 8K upscale have prices of their own: take
 them from the estimate, never from these numbers. If
 `<cli>data.</cli>affordable` is false, report `<cli>data.</cli>blockedReason` and stop. Never drop to 2K or a

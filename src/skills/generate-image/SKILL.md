@@ -112,10 +112,10 @@ Static catalog. Pick by intent. Pass the chosen slug as <cli>`--model-slug` to</
   when the user wants a bigger file, print or "8K" of an image they already have or just
   made. It enlarges at most 4× per edge, so 8K needs a 2K or larger source. See
   "Upscale an image".
-- **`gpt-image-2.5-sunburst`** with <cli>`--quality high`</cli><mcp>`quality: "high"`</mcp>: for precise edits of a supplied
+- **`gpt-image-2.6-sunburst`** with <cli>`--quality high`</cli><mcp>`quality: "high"`</mcp>: for precise edits of a supplied
   image, and compositions where a reference must be kept faithful (up to 8
-  <cli>`--reference-image`</cli><mcp>`referenceImages`</mcp>). It is cheaper (about 106 credits), but in a side-by-side test its
-  photoreal scenes looked flatter than `nano-banana-2`. It takes no <cli>`--resolution`</cli><mcp>`resolution`</mcp>: the
+  <cli>`--reference-image`</cli><mcp>`referenceImages`</mcp>). It is cheaper (about 106 credits at 1:1), but for photoreal scenes
+  `nano-banana-2` stays the pick. It takes no <cli>`--resolution`</cli><mcp>`resolution`</mcp>: the
   size comes from the ratio (16:9 → 2048×1152).
 - **`nano-banana-pro`** at <cli>`--resolution 2K`</cli><mcp>`resolution: "2K"`</mcp>: for finished commercial product images
   where label and material fidelity matter, or when the user asks for "best",
@@ -123,13 +123,15 @@ Static catalog. Pick by intent. Pass the chosen slug as <cli>`--model-slug` to</
   For a full product set, use the `product-photoshoot` skill, which locks this model.
 - **`gpt-image-2`**: when the image must carry exact text (headlines, posters, labels,
   quoted strings) and there is no reference image. When a reference must be kept
-  faithful, use `gpt-image-2.5-sunburst` instead.
-- **`gpt-image-2.5-flare`**: fast drafts and quick iteration.
+  faithful, use `gpt-image-2.6-sunburst` instead.
+- **`gpt-image-2.6-flare`**: the fast GPT Image 2.6 variant (about 12 s per image against
+  about 35 s for Sunburst), for quick iteration. It costs the same as Sunburst at every
+  quality, so it saves time, not credits.
 
 When two could apply: transparent background, 8K, a mask, or web search →
 `nano-banana-3`; a bigger copy of an existing image → `nano-banana-3-upscale`; exact
 text with no reference → `gpt-image-2`; editing a supplied image or keeping a reference
-faithful → `gpt-image-2.5-sunburst`; otherwise → `nano-banana-2`. Constraints change, so before
+faithful → `gpt-image-2.6-sunburst`; otherwise → `nano-banana-2`. Constraints change, so before
 setting a ratio, resolution or quality, check <cli>`clickraft models list --json` →</cli><mcp>that model's constraints with</mcp>
 <cli>`data.models[].constraints.capabilities`.</cli><mcp>`models_list({ slug })`.</mcp>
 
@@ -308,7 +310,7 @@ references, composition guides, or user-uploaded photos.
 
 <cli>
 Flag: `--reference-image <url|path>`. Repeatable, up to 14 per call; each model has its
-own cap (`nano-banana-3`: 14, `gpt-image-2.5-sunburst`: 8), checked before any charge.
+own cap (`nano-banana-3`: 14, `gpt-image-2.6-sunburst`: 8), checked before any charge.
 
 Local file paths are auto-uploaded by the CLI (via the upload primitive) before
 the generation request is sent, which adds about 10 seconds. URLs must be publicly
@@ -316,7 +318,7 @@ accessible or GCS-signed URLs from a previous `clickraft upload`.
 </cli>
 <mcp>
 Field: `referenceImages: [url, …]`, up to 14 per call; each model has its own cap
-(`nano-banana-3`: 14, `gpt-image-2.5-sunburst`: 8), checked before any charge. Only
+(`nano-banana-3`: 14, `gpt-image-2.6-sunburst`: 8), checked before any charge. Only
 http(s) URLs work: publicly accessible links, earlier result URLs, or uploaded files.
 
 For a file the user attached or has on their device, call
@@ -487,7 +489,7 @@ generate_create({ modelSlug: "nano-banana-3",
 </mcp>
 
 No mask, but the user wants a small change? Use a normal edit instead (the image as a
-reference, `gpt-image-2.5-sunburst`). Ask for a mask only when the rest of the image must
+reference, `gpt-image-2.6-sunburst`). Ask for a mask only when the rest of the image must
 stay untouched pixel for pixel.
 
 ### Upscale an image
@@ -603,7 +605,7 @@ same `jobId` and never re-create the job.
 |---|---|
 | <cli>`--aspect-ratio <W:H>`</cli><mcp>`aspectRatio`</mcp> | Always set from "Intent to aspect ratio" (default `1:1`); a mask edit uses the edited image's ratio, and the upscale takes none |
 | <cli>`--resolution <1K\|2K\|4K\|8K>`</cli><mcp>`resolution` (`1K`, `2K`, `4K`, `8K`)</mcp> | nano-banana models only (`8K` on `nano-banana-3` and its upscale); omit for gpt-image models (size comes from the ratio) |
-| <cli>`--quality <tier>`</cli><mcp>`quality`</mcp> | gpt-image models: `high` for `gpt-image-2.5-sunburst` (its default); `low`/`medium` for drafts |
+| <cli>`--quality <tier>`</cli><mcp>`quality`</mcp> | gpt-image models: `high` for `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare` (their default). Their tiers are `low`, `medium`, `high`, `xhigh`, `max`. For a throwaway draft only `low` saves much (about half of `high`); `medium` saves under a fifth, so it is rarely worth it. `xhigh` and `max` cost about 2× and 4× `high`: see "Cost handling". The models list also shows a `complexity` setting for GPT Image 2.6; <cli>the CLI</cli><mcp>`generate_create`</mcp> cannot set it, so leave it at its default |
 | <cli>`--brand-model <uuid>[:<pose>]`</cli><mcp>`brandModels: [{ id, imageType? }]`</mcp> | Brand model identity; <cli>repeatable, </cli>up to 3. <cli>Bare uuid</cli><mcp>Only the `id`</mcp> by default. See "Brand model context" |
 | <cli>`--product <uuid>:<imageId>`</cli><mcp>`products: [{ id, imageId? }]`</mcp> | Product catalog item<cli>; repeatable</cli>. See "Product context" |
 | <cli>`--reference-image <url\|path>`</cli><mcp>`referenceImages: [url, …]`</mcp> | Arbitrary reference; <cli>repeatable, </cli>up to 14 (the model's own cap may be lower). <cli>Local paths auto-uploaded.</cli><mcp>URLs only.</mcp> See "Reference image context" |
@@ -678,7 +680,7 @@ Surface cost ONLY when:
    <cli>`--quality xhigh`/`max` → run `generate estimate`</cli><mcp>`quality` `xhigh`/`max` → call `generate_estimate`</mcp> first and say "this will use N
    credits" before submitting. Prices of `nano-banana-3` depend on the resolution, the
    thinking level and web search together, so always read them from the estimate. Don't ask, just inform. <cli>`--quality high`</cli><mcp>`quality: "high"`</mcp> on
-   `gpt-image-2.5-sunburst` is its normal default and needs no estimate.
+   `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` is their normal default and needs no estimate.
 3. **Insufficient balance.** On <cli>`E_INSUFFICIENT_CREDITS`</cli><mcp>`INSUFFICIENT_CREDITS`</mcp>, tell the user the
    exact gap and <cli>link to billing</cli><mcp>give the pricing link from the error</mcp>.
 

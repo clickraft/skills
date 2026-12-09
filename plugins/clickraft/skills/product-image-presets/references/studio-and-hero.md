@@ -7,7 +7,7 @@ Eight presets that keep the product alone in a controlled studio or graphic spac
 Flags for all of them (see SKILL.md "Locked settings"):
 
 ```
---model-slug gpt-image-2.5-sunburst --quality high --aspect-ratio 3:4
+--model-slug gpt-image-2.6-sunburst --quality high --aspect-ratio 3:4
 --reference-image <photo>   or   --product <uuid>[:imageId]
 ```
 

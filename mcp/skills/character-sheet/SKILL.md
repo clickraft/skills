@@ -162,7 +162,7 @@ resolutions).
   (up to 4K). To enlarge a finished sheet without re-rendering it, use
   `nano-banana-3-upscale` (one image, 2K/4K/8K, no prompt). It enlarges at most 4× per
   edge: 8K needs a 2K or larger sheet; a 1K sheet goes to 4K at most.
-- **`gpt-image-2.5-sunburst`** — alternative when a supplied photo must be followed very
+- **`gpt-image-2.6-sunburst`** — alternative when a supplied photo must be followed very
   closely (strong subject preservation, up to 8 refs). `quality: "high"`; no
   `resolution` (size follows the ratio).
 
@@ -174,7 +174,7 @@ separate negative-prompt field, so the exclusion tail stays inline in the prompt
 | Source | Field | Notes |
 |---|---|---|
 | Trained brand model | `brandModels: [{ id }]` (default) or `[{ id, imageType: "<pose>" }]` | Pose names: `front`, `3/4-right`, `right`, `left`, `3/4-left`, `back`, `face-closeup`, `hands`, `approved`. One entry per identity; up to 3 **different** brand models per call. |
-| A photo | `referenceImages: [url]` | Up to 14; the model's cap applies (`nano-banana-2` and `nano-banana-3`: 4 character + 10 object references; `gpt-image-2.5-sunburst`: 8). URLs only: the user's own files go through `upload_widget` first (see below). |
+| A photo | `referenceImages: [url]` | Up to 14; the model's cap applies (`nano-banana-2` and `nano-banana-3`: 4 character + 10 object references; `gpt-image-2.6-sunburst`: 8). URLs only: the user's own files go through `upload_widget` first (see below). |
 | A previous sheet | `referenceImages: [<resultUrl>]` | For revisions: keeps the character, change one thing. |
 | Text only | none | Original character built entirely from the slots. |
 

@@ -56,10 +56,10 @@ planned, priced and approved on its own (see "Series of parts").
 ```bash
 clickraft generate create --json --no-wait --model-slug nano-banana-pro --resolution 2K \
   --aspect-ratio 3:4 --prompt "<creator portrait>"                       # if no creator image
-clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
   --quality high --aspect-ratio 21:9 --reference-image <product> \
   --reference-image <creator> --prompt "<board prompt>"                  # raw board
-clickraft generate create --json --no-wait --model-slug gpt-image-2.5-sunburst \
+clickraft generate create --json --no-wait --model-slug gpt-image-2.6-sunburst \
   --quality high --aspect-ratio 21:9 --reference-image <raw board resultUrl> \
   --prompt "<cleanup prompt>"                                            # cleaned board
 clickraft generate estimate --json --model-slug seedance-2.5-r2v --task reference \
@@ -74,9 +74,9 @@ Then the same flags with `generate create --no-wait`, and `generate wait` per jo
 ```text
 generate_create({ modelSlug: 'nano-banana-pro', resolution: '2K', aspectRatio: '3:4',
   prompt: '<creator portrait>' })                                        # if no creator image
-generate_create({ modelSlug: 'gpt-image-2.5-sunburst', quality: 'high', aspectRatio: '21:9',
+generate_create({ modelSlug: 'gpt-image-2.6-sunburst', quality: 'high', aspectRatio: '21:9',
   referenceImages: ['<product>', '<creator>'], prompt: '<board prompt>' })      # raw board
-generate_create({ modelSlug: 'gpt-image-2.5-sunburst', quality: 'high', aspectRatio: '21:9',
+generate_create({ modelSlug: 'gpt-image-2.6-sunburst', quality: 'high', aspectRatio: '21:9',
   referenceImages: ['<raw board resultUrl>'], prompt: '<cleanup prompt>' })     # cleaned board
 generate_estimate({ modelSlug: 'seedance-2.5-r2v', task: 'reference', aspectRatio: '9:16',
   resolution: '720p', durationSeconds: 12,
@@ -169,7 +169,7 @@ Locked. Do not substitute; if a model is missing, stop and say so.
 | Stage | Model | Flags |
 |---|---|---|
 | Generated creator portrait | `nano-banana-pro` | `--resolution 2K --aspect-ratio 3:4` (+ `--brand-model` when used) |
-| Board and cleanup | `gpt-image-2.5-sunburst` | `--quality high --aspect-ratio 21:9` (no `--resolution`), up to 8 refs |
+| Board and cleanup | `gpt-image-2.6-sunburst` | `--quality high --aspect-ratio 21:9` (no `--resolution`), up to 8 refs |
 | Clip (default) | `seedance-2.5-r2v` | `--task reference --aspect-ratio 9:16 --resolution 720p --duration-seconds <4-15>`; refs in order cleaned board, creator, product |
 | Clip (one-take variant) | `seedance-2.5-i2v` | `--start-frame <cleaned 9:16 opening frame> --aspect-ratio 9:16 --resolution 720p --duration-seconds <4-15>` |
 </cli>
@@ -177,7 +177,7 @@ Locked. Do not substitute; if a model is missing, stop and say so.
 | Stage | Model | Settings |
 |---|---|---|
 | Generated creator portrait | `nano-banana-pro` | `resolution: '2K', aspectRatio: '3:4'` (+ `brandModels` when used) |
-| Board and cleanup | `gpt-image-2.5-sunburst` | `quality: 'high', aspectRatio: '21:9'` (no `resolution`), up to 8 `referenceImages` |
+| Board and cleanup | `gpt-image-2.6-sunburst` | `quality: 'high', aspectRatio: '21:9'` (no `resolution`), up to 8 `referenceImages` |
 | Clip (default) | `seedance-2.5-r2v` | `task: 'reference', aspectRatio: '9:16', resolution: '720p', durationSeconds: <4-15>`; `referenceImages` in order cleaned board, creator, product |
 | Clip (one-take variant) | `seedance-2.5-i2v` | `startFrame: '<cleaned 9:16 opening frame>', aspectRatio: '9:16', resolution: '720p', durationSeconds: <4-15>` |
 </mcp>
