@@ -1,7 +1,7 @@
 {
   "skills_version": "0.10.0",
-  "min_cli_version": "0.28.0",
+  "min_cli_version": "0.29.0",
   "max_cli_version": null,
   "manifest_schema_version": 1,
-  "compatibility_notes": "Needs the CLI release that adds the Nano Banana 3 flags (--mask-image, --thinking-level, --web-search, --background, --resolution 8K, up to 14 --reference-image, --model). Major bumps in either CLI or skills semver require a bump to manifest_schema_version."
+  "compatibility_notes": "Needs the CLI release that adds --max-layers and saves every file of an SVG or layers job (0.29.0); the Nano Banana 3 flags came in 0.28.0. Major bumps in either CLI or skills semver require a bump to manifest_schema_version."
 }

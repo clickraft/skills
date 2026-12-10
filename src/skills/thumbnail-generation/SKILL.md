@@ -451,10 +451,10 @@ ask, inform. Run `clickraft generate estimate` with the same flags as one varian
 ask, inform. Call `generate_estimate` with the same fields as one variant, read
 `creditCost`, multiply by the variant count, and say for example
 </mcp>
-"4 thumbnails, about 1,920 credits". Also give the worst case with the up to 2 re-renders
-per variant the post-render check allows: one 4K variant can reach 3 x 480 = 1,440
-credits, so 4 variants up to 5,760. At the time of writing a 4K `nano-banana-pro` image is
-480 credits and a `gpt-image-2.6-sunburst` tweak at high quality is under 110. A
+"4 thumbnails, about 1,940 credits". Also give the worst case with the up to 2 re-renders
+per variant the post-render check allows: one 4K variant can reach 3 x 485 = 1,455
+credits, so 4 variants up to 5,820. At the time of writing a 4K `nano-banana-pro` image is
+485 credits and a `gpt-image-2.6-sunburst` tweak at high quality is under 110. A
 `nano-banana-3` render with web search and an 8K upscale have prices of their own: take
 them from the estimate, never from these numbers. If
 `<cli>data.</cli>affordable` is false, report `<cli>data.</cli>blockedReason` and stop. Never drop to 2K or a

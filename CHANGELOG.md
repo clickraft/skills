@@ -4,10 +4,29 @@ All notable changes to Clickraft Skills are documented here. Format based on [Ke
 
 ## [0.10.0] — Unreleased
 
-Needs `@clickraft/cli` `>= 0.28.0` (unchanged). The MCP flavour reaches chat agents when the
-Clickraft MCP server re-syncs `mcp/bundle.json` from this tag and is deployed.
+Needs `@clickraft/cli` `>= 0.29.0` (`--max-layers`, and `--output` saving every file of an
+SVG or layers job). The MCP flavour reaches chat agents when the Clickraft MCP server
+re-syncs `mcp/bundle.json` from this tag and is deployed with the build that returns
+`outputs` and accepts `maxLayers`.
+
+### Added
+- `generate-image`: **`nano-banana-3-svg`** (an SVG plus a PNG preview; headline and body
+  text stay live `<text>`, the imagery is embedded raster, not traced paths; 1K or 2K, a
+  thinking level, at most one reference; about 360–620 credits per call) and
+  **`nano-banana-3-layers`** (splits one image into an opaque background and transparent
+  PNG layers, back to front; `--max-layers` / `maxLayers` 2–6, default 4, charged for the
+  maximum chosen; about 371 credits for 4 layers at `medium`). Both have a "when to pick"
+  line, a recipe, the file names `--output` writes (`svg-0.svg`, `preview-1.png`,
+  `layer-0.jpg`, `layer-1.png`, …) and the MCP `outputs` list, and are estimated before
+  submitting.
+- `clickraft-workflow-authoring`: the two models are agents-only and refused as a node's
+  `model`.
 
 ### Changed
+- `generate-image`: a mask edit may now include a brand model. The image to edit is still
+  the first reference image; the brand model's images are placed after the caller's. A
+  mask with a brand model but no reference image of the caller's is refused before any
+  charge. (Server v1.2.122.)
 - **GPT Image 2.6 replaces GPT Image 2.5.** Every skill that named `gpt-image-2.5-sunburst`
   or `gpt-image-2.5-flare` now names `gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`:
   `generate-image`, `product-image-presets` (and its five preset references),
@@ -28,11 +47,15 @@ Clickraft MCP server re-syncs `mcp/bundle.json` from this tag and is deployed.
   `generate-image` 1K at the default `medium` thinking level is about 149 credits;
   `character-sheet` stays at 2K (about 183). `nano-banana-2` is described as the faster
   previous default, used when the user names it or when `nano-banana-3` is not offered
-  yet: for an ordinary image the skills then fall back to it and say so. Skills that
+  (the platform's own default, `isDefault`, is `nano-banana-3` too): for an ordinary image the skills then fall back to it and say so. Skills that
   lock a model for a reason are unchanged (`nano-banana-pro` for photoshoots, product
   video start frames, creator portraits and thumbnail main renders, where
   `thumbnail-generation` now says plainly that the new default does not apply; GPT Image 2.6 for
   edits and faithful references; `gpt-image-2` for exact text).
+- `thumbnail-generation`: a 4K `nano-banana-pro` image is now quoted at 485 credits (was
+  480), and the set and worst-case totals follow (4 variants about 1,940, up to 5,820).
+- README version badge shows the current version.
+- `compatibility.json`: `min_cli_version` is now `0.29.0`.
 - All manifests and VERSION bumped to `0.10.0`.
 
 ## [0.9.0] — 2026-12-09

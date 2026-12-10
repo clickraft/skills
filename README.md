@@ -1,7 +1,7 @@
 # Clickraft Skills
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.0-green.svg)](./VERSION)
+[![Version](https://img.shields.io/badge/version-0.10.0-green.svg)](./VERSION)
 [![Skills](https://img.shields.io/badge/skills-10-blueviolet.svg)](#skills)
 
 Skills for AI coding agents — Claude Code, Cursor, Codex — teaching them how to generate images and manage visual assets with the [Clickraft CLI](https://github.com/clickraft/cli) without having to re-explain the protocol every time.

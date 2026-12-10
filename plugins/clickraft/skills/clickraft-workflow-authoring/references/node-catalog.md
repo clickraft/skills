@@ -70,6 +70,8 @@ From live `nodes describe` (handle ids are the values you put in an edge's
   not agent-writable; the user sets them in the canvas.
 - `batchCount` controls how many images one node produces (e.g. `5` for five ads).
 - `model` takes a model slug — discover slugs with `clickraft models list --json`.
+  `nano-banana-3-svg` and `nano-banana-3-layers` are for the agents API only: a node set to
+  either is refused (`INVALID_MODEL`); run them as single generations instead.
 
 ### `list` — collection / fan-in
 - Ports: `images` (input, `image`), `texts` (input, `text[]`), `output-images`

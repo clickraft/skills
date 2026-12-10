@@ -9,7 +9,8 @@ description: |
   Use when: "generate an image", "create an image", "render an image", "make an
   image", "make a picture", "produce a hero image", "generate a product photo",
   "render with my brand model", "image from this prompt", "make me a graphic",
-  "transparent PNG", "upscale this to 8K", "edit only this area" (mask).
+  "transparent PNG", "upscale this to 8K", "edit only this area" (mask), "make an SVG",
+  "split this image into layers".
 
   NOT for: a finished product photoshoot or set (use `product-photoshoot`), a named
   product look like "hero shot" or "flatlay" (use `product-image-presets`), video
@@ -78,9 +79,8 @@ Static catalog. Pick by intent. Pass the chosen slug as `modelSlug` to
   model here does: a **transparent background** (PNG with alpha, up to 4K), an **8K**
   render, a **hard-mask edit** (change only the white area of a mask), **web search**
   grounding for a real product, place or current event, and a **thinking level** for a
-  complex, many-part prompt. Its options are in "Nano Banana 3 options" below. The
-  platform's own default (`isDefault` in `models_list`) is moving to it too; until it
-  does, the list may still flag `nano-banana-2`. Use `nano-banana-3` either way.
+  complex, many-part prompt. Its options are in "Nano Banana 3 options" below. It is
+  also the platform default (`isDefault` in `models_list`).
 - **`nano-banana-2`**: the previous default. It is faster (about 6 s per image against
   about 25 s) and takes the same references and ratios, up to 4K, but none of the
   `nano-banana-3` extras. Use it only when the user names it or asks for the quickest
@@ -90,6 +90,14 @@ Static catalog. Pick by intent. Pass the chosen slug as `modelSlug` to
   when the user wants a bigger file, print or "8K" of an image they already have or just
   made. It enlarges at most 4× per edge, so 8K needs a 2K or larger source. See
   "Upscale an image".
+- **`nano-banana-3-svg`**: an SVG file plus a PNG preview, when the user asks for an SVG
+  or an image whose text must stay editable (a poster, a social card, a logo lockup to
+  tweak in a design tool). The headline and body text come out as live `<text>`; the
+  imagery is embedded raster, not traced vector paths, so don't promise a scalable vector
+  illustration. See "SVG output".
+- **`nano-banana-3-layers`**: splits ONE existing image into a background and transparent
+  layers, when the user wants to move, swap or restyle parts of an image separately. See
+  "Split an image into layers".
 - **`gpt-image-2.6-sunburst`** with `quality: "high"`: for precise edits of a supplied
   image, and compositions where a reference must be kept faithful (up to 8
   `referenceImages`). It is cheaper (about 106 credits at 1:1), but for photoreal scenes
@@ -106,8 +114,9 @@ Static catalog. Pick by intent. Pass the chosen slug as `modelSlug` to
   about 35 s for Sunburst), for quick iteration. It costs the same as Sunburst at every
   quality, so it saves time, not credits.
 
-When two could apply: transparent background, 8K, a mask, or web search →
-`nano-banana-3`; a bigger copy of an existing image → `nano-banana-3-upscale`; exact
+When two could apply: an SVG or editable text in a file → `nano-banana-3-svg`; one image
+split into parts → `nano-banana-3-layers`; transparent background, 8K, a mask, or web
+search → `nano-banana-3`; a bigger copy of an existing image → `nano-banana-3-upscale`; exact
 text with no reference → `gpt-image-2`; editing a supplied image or keeping a reference
 faithful → `gpt-image-2.6-sunburst`; otherwise → `nano-banana-3`. Constraints change, so before
 setting a ratio, resolution or quality, check that model's constraints with
@@ -323,9 +332,9 @@ object on the left" when the rest must not move at all.
   The user supplies it: collect it with `upload_widget` like any image.
 - The image to edit is the FIRST reference image. Further reference images (for example
   the new object to put in) may follow it.
-- No brand models in a mask edit: their images are sent before the reference images, so
-  the mask would land on the wrong picture. Describe a person in the prompt or pass
-  their photo as a later reference instead.
+- The image to edit is still the first `referenceImages` entry; a brand model may be
+  added and is placed after your images. A mask with a brand model but no reference
+  image of your own is refused before any charge.
 - The prompt describes only what goes into the white area ("a warm sunset sky with
   scattered pink clouds").
 - Set the aspect ratio to the image's own (the nearest supported one), not from "Intent
@@ -372,6 +381,59 @@ generate_create({ modelSlug: "nano-banana-3-upscale",
 
 Upscale the image the user picked, not every draft. 8K jobs can take several minutes, so
 expect several waits on the same job.
+
+### SVG output
+
+`nano-banana-3-svg` returns two files from one call: the SVG and a PNG preview. The
+SVG keeps headline and body text as live, editable `<text>`; photos and detailed imagery
+inside it are embedded raster (PNG or JPEG), not traced paths. Tell the user that when
+they expect a pure vector file.
+
+- Prompt required. At most ONE reference image (an image to rebuild as an SVG).
+- `resolution: "1K"` (default) or `2K`, any `nano-banana-3` ratio, and `thinkingLevel`.
+  No mask, no web search, no transparent background, one image per call.
+- Price per call: 1K minimal / medium / high about 360 / 410 / 485 credits, 2K about
+  495 / 545 / 620. Always estimate first (see "Cost handling").
+
+```
+generate_create({ modelSlug: "nano-banana-3-svg", aspectRatio: "4:5",
+  prompt: "Poster for a summer jazz night, headline 'JAZZ ON THE ROOF'",
+  requestId: "<unique id>" })
+```
+
+The result URL is the PNG preview. `generate_get` and `generate_wait` list every file in
+`outputs` (`url`, `mimeType`, `role`, `index`): give the user the link of the `svg`
+output. If the job comes back with no `outputs`, the connector is not updated yet: say the
+SVG exists but this connector returns only the preview.
+
+### Split an image into layers
+
+`nano-banana-3-layers` takes exactly ONE image and returns its layers at 1K, at the
+image's own ratio: `layer-0` is the full opaque background (it can be a JPEG), then one
+transparent PNG per element, back to front.
+
+- Exactly one `referenceImages` entry. The prompt is optional guidance ("separate
+  the text from the product"). No `resolution` or ratio.
+- `maxLayers` 2–6 (default 4) and `thinkingLevel`. The call is charged for the
+  maximum chosen even when fewer layers come back, so ask for only as many as the
+  image has parts.
+- Price per call = a base by thinking level + 68 credits per layer. At `medium`: 2 → 235,
+  3 → 303, 4 → 371, 5 → 439, 6 → 507. Always estimate first.
+
+```
+generate_create({ modelSlug: "nano-banana-3-layers",
+  referenceImages: ["<URL of the image to split>"], maxLayers: 3,
+  prompt: "Separate the headline, the product and the background",
+  requestId: "<unique id>" })
+```
+
+The result URL is the background. `generate_get` and `generate_wait` list every layer in
+`outputs` (`role` `layer`, `index` 0 to N−1). If `generate_create` has no `maxLayers`
+field or the job comes back with no `outputs`, the connector is not updated yet: tell the
+user; without `maxLayers` the default of 4 layers applies.
+
+Both models are for agents only: they are not offered in the app's canvas, and a
+workflow node cannot use them.
 
 ## Prerequisites
 
@@ -437,8 +499,8 @@ Surface cost ONLY when:
 1. **User asks.** Call `generate_estimate` with the SAME fields you would pass to
    `generate_create` and quote `creditCost`; `affordable` / `blockedReason` say whether
    the account can run it now. It charges nothing.
-2. **High-cost configuration.** `resolution` `4K` or `8K`, `nano-banana-pro`, `nano-banana-3`
-   with `thinkingLevel: "high"` or `webSearch: true`, or
+2. **High-cost configuration.** `resolution` `4K` or `8K`, `nano-banana-pro`, `nano-banana-3-svg`,
+   `nano-banana-3-layers`, `nano-banana-3` with `thinkingLevel: "high"` or `webSearch: true`, or
    `quality` `xhigh`/`max` → call `generate_estimate` first and say "this will use N
    credits" before submitting. Prices of `nano-banana-3` depend on the resolution, the
    thinking level and web search together, so always read them from the estimate. Don't ask, just inform. `quality: "high"` on
