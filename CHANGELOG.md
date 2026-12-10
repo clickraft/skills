@@ -2,7 +2,7 @@
 
 All notable changes to Clickraft Skills are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.10.0] — Unreleased
+## [0.10.0] — 2026-12-10
 
 Needs `@clickraft/cli` `>= 0.29.0` (`--max-layers`, and `--output` saving every file of an
 SVG or layers job). The MCP flavour reaches chat agents when the Clickraft MCP server
